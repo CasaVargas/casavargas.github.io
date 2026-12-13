@@ -87,6 +87,30 @@ How it's built: Deckle's KFX writer is a Rust port of jhowell's kfxlib, tested b
 
 On the record: GPL-3.0-or-later. First release 0.1.0 on 19 October 2026; 0.12.0 on 3 November 2026 for macOS, Windows and Linux. Verified on a Kindle Scribe (2024) over MTP: cover, X-Ray, Word Wise and fixed-layout comics, and on a Kindle Paperwhite over USB mass storage. About 180,000 lines of Rust in 25 crates, with a React front end. Credits: jhowell (KFX Input/Output, kfxlib), jloutsch (kfxgen), xxyzz (WordDumb, Proficiency), seapy (kindle-cli), calibre's Kindle driver; Wiktionary via kaikki.org and wordfreq (CC BY-SA 4.0).
 
+## Unanchored (open source)
+
+Product page: https://casavargas.app/unanchored/ | Repo: https://github.com/prjoni99/Unanchored | How it's built: https://casavargas.app/work/unanchored/
+
+Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. Anker paused the line in 2025. "Anker" is German for anchor, hence the name; it was formerly called AnkerMake Liberator. It runs on the owner's own computer and the dashboard binds to 127.0.0.1. Free and open source under the MIT license, copyright Casa Vargas LLC. No subscription, no telemetry. Nothing flashes or changes the printer's firmware. It is experimental.
+
+What works today:
+- A sealed offline archive of the firmware, the slicer profiles and the open source tools, pinned by commit and SHA-256. Verifying it needs no network.
+- Finding the printer on the LAN, and the live camera in a browser. Both work on a stock M5.
+- Checking sliced G-code against the real firmware limits. Not yet run on real output from every slicer.
+- An OctoPrint-shaped upload host for OrcaSlicer and PrusaSlicer. It keeps the file on the computer and never starts a print. Tested with test files, not yet from a real slicer window.
+- Print-failure detection with the Obico model, run locally. Tested with recorded frames, not yet on a printer.
+- One dark dashboard for temperatures, tuning, a guarded G-code console, a filament ledger, print history, notifications and Home Assistant sensors.
+
+What is not done:
+- Starting, pausing and stopping a print is tested in simulation only, not on hardware.
+- Live temperatures are verified through the vendor's MQTT. The fully local broker still needs a hardware check.
+- First setup contacts the vendor once for the printer's keys.
+- Wi-Fi setup for a new or reset printer still needs the vendor app once.
+- M5C support is simulation only.
+- The slicing screen needs a Mac with Cura.
+
+Credit: it builds on the ankerctl and Ankermgmt protocol research. Unanchored is not affiliated with Anker, AnkerMake or eufyMake.
+
 ## In development
 
 ### Cathode TV

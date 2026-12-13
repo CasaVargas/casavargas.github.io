@@ -147,6 +147,13 @@ is invisible to grep, diffing and CI. Rejected so far, and why:
   0.12 product page (2026-11-03) leads with them, fun first (a crossword about
   anything, puzzle books in ink, the back pages, comics, the AI on your Mac),
   then the paper, then the housekeeping; `Card.astro` is their frame.
+- Unanchored: the repo's `docs/img/print-dark.png`, `viewer-dark.png` and
+  `control-dark.png`, the
+  real dashboard against the simulated M5 from the project's lab (the address
+  shown is the simulator's). Every placement is captioned as simulated, never
+  as a real printer. It has no icon; do not invent one. Unanchored has no
+  domain, so `/unanchored/` is its product page (PLAN.md §18). Print control is
+  simulation only: never write that it controls a printer without saying so.
 
 ## SEO
 

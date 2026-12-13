@@ -30,6 +30,8 @@ const cards = [
   { file: 'debrid-downloader', title: 'DebridDownloader', sub: 'An open-source desktop client for debrid services.', kicker: 'casavargas.app', icon: 'src/assets/icons/debrid.png', big: true },
   { file: 'deckle', title: 'Deckle', sub: 'Your morning paper, printed on e-ink. Open source.', kicker: 'casavargas.app/deckle', icon: 'src/assets/icons/deckle.png', big: true },
   { file: 'work-deckle', title: 'Deckle', sub: 'A morning paper, and better books, for every e-ink reader.', kicker: 'casavargas.app', icon: 'src/assets/icons/deckle.png', big: true },
+  { file: 'unanchored', title: 'Unanchored', sub: 'Keep your AnkerMake M5 printing after the cloud is gone. Open source.', kicker: 'casavargas.app/unanchored', big: true },
+  { file: 'work-unanchored', title: 'Unanchored', sub: 'A local dashboard for a stock AnkerMake M5, with no vendor cloud.', kicker: 'casavargas.app', big: true },
   { file: 'cathode-tv', title: 'Cathode TV', sub: 'A native IPTV player for every Apple screen.', kicker: 'casavargas.app', icon: 'src/assets/icons/cathode-tv.png', big: true },
   { file: 'nimbus', title: 'Nimbus', sub: 'Every cloud you use. One Mac app. Free and open source.', kicker: 'casavargas.app/nimbus', icon: 'src/assets/icons/nimbus.png', big: true, shot: 'src/assets/nimbus/home-stratosphere.webp' },
   { file: 'work-nimbus', title: 'Nimbus', sub: 'Cloud storage as Mac volumes, built on rclone.', kicker: 'casavargas.app', icon: 'src/assets/icons/nimbus.png', big: true },

@@ -20,6 +20,8 @@ import deckleFront from '../assets/deckle/paper/front.jpg';
 import deckleWeather from '../assets/deckle/paper/weather.jpg';
 import deckleStory from '../assets/deckle/paper/story.jpg';
 
+import unanchoredPrint from '../assets/unanchored/print-dark.png';
+
 import nimbusVolume from '../assets/nimbus/volume-files.png';
 // The current (Stratosphere) Home window, the same capture /nimbus/ leads with.
 import nimbusHome from '../assets/nimbus/home-stratosphere.webp';
@@ -214,6 +216,31 @@ export const work: Work[] = [
         { src: deckleStory, kind: 'reader', alt: 'A local story from The Morning Deckle on an e-reader, with a grayscale photo' },
       ],
       credit: 'A demo edition: Linden Falls and its stories are fictional. Photos are public domain.',
+    },
+  },
+  {
+    slug: 'unanchored',
+    name: 'Unanchored',
+    what: 'Keeps an AnkerMake M5 printing without the vendor’s cloud',
+    tagline:
+      'Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor’s servers, account or internet, from a dashboard that runs on your own computer.',
+    group: 'open-source',
+    runsOn: ['macOS'],
+    builtWith: ['Python', 'HTML', 'JavaScript'],
+    price: 'Free and open source (MIT)',
+    links: [
+      { label: 'Visit the Unanchored page', url: '/unanchored/' },
+      { label: 'Source on GitHub', url: 'https://github.com/prjoni99/Unanchored' },
+    ],
+    // No icon: the project has none (PLAN.md §18.3). The shot is the real
+    // dashboard against the simulated M5 from the project's lab, never a real
+    // printer; the credit says so wherever the plate appears.
+    plate: {
+      layout: 'feature',
+      shots: [
+        { src: unanchoredPrint, kind: 'screen', alt: 'Unanchored’s Print page in the dark theme, connected to a simulated M5: a print at 56.7 percent, nozzle at 210 °C, bed at 60 °C, with Pause, Resume and Stop print buttons and a note that printer control has only been tested in simulation' },
+      ],
+      credit: 'Shown with a simulated printer from the project’s lab, not a real one.',
     },
   },
   {
