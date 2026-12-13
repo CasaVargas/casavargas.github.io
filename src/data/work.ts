@@ -230,7 +230,7 @@ export const work: Work[] = [
     price: 'Free and open source (MIT)',
     links: [
       { label: 'Visit the Unanchored page', url: '/unanchored/' },
-      { label: 'Source on GitHub', url: 'https://github.com/prjoni99/Unanchored' },
+      { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/Unanchored' },
     ],
     // No icon: the project has none (PLAN.md §18.3). The shot is the real
     // dashboard against the simulated M5 from the project's lab, never a real

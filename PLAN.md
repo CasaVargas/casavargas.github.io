@@ -761,8 +761,10 @@ table in the Unanchored repo's `README.md`.
 | `/work/unanchored/` | "How it's built" in the standard template (§6). Its first link is `/unanchored/`. |
 
 `/unanchored/` is unclaimed (`curl -sI https://casavargas.app/unanchored/` returned
-404 on 2026-12-13). The repo is `prjoni99/Unanchored`, a user repo, so it cannot
-claim a path on this domain.
+404 on 2026-12-13). The repo is `CasaVargas/Unanchored`
+(transferred from `prjoni99/Unanchored` on 2026-12-13; the old address redirects).
+It is an organisation repo, so **never turn on GitHub Pages for
+`CasaVargas/Unanchored`**, or that repo claims the path (see the `/beltr` gotcha, §2.3).
 
 ### 18.2 Product page (`src/pages/unanchored.astro`)
 
@@ -813,7 +815,7 @@ inline SVG in the page's ink. It is the project's mark, not an app icon.
   the real dashboard against the simulated M5 from the project's lab. Every
   placement says so. The address shown (192.168.1.10) is the simulator's.
 - **No app icon.** The project has none; do not invent one.
-- **The repo went public on 2026-12-13**, so the GitHub links resolve.
+- **The repo is public** at `https://github.com/CasaVargas/Unanchored` (2026-12-13).
 
 ### 18.4 Also touched
 
