@@ -742,3 +742,72 @@ reader honesty still apply.
 - `work.ts` `what`; the case study's record (0.7.0, codebase size) and its Kindle shot;
   `llms.txt` and `llms-full.txt` at 0.7.0.
 - New note: `src/content/blog/deckle-a-morning-paper-for-e-ink.md`, linked from the close.
+
+---
+
+## 18. Unanchored (added 2026-12-13, ahead of its open-source launch)
+
+Unanchored (formerly AnkerMake Liberator) keeps a stock AnkerMake / eufyMake M5
+printer usable without the vendor's servers, account or internet. It is free, MIT
+licensed, copyright Casa Vargas LLC. Like Deckle it has no domain, so this site
+carries its product page. Source of truth for every claim: the "What works today"
+table in the Unanchored repo's `README.md`.
+
+### 18.1 Routes
+
+| Route | What |
+|---|---|
+| `/unanchored/` | Product page: what it is, what works, what is not done, credit. The page people are sent to. |
+| `/work/unanchored/` | "How it's built" in the standard template (§6). Its first link is `/unanchored/`. |
+
+`/unanchored/` is unclaimed (`curl -sI https://casavargas.app/unanchored/` returned
+404 on 2026-12-13). The repo is `prjoni99/Unanchored`, a user repo, so it cannot
+claim a path on this domain.
+
+### 18.2 Product page (`src/pages/unanchored.astro`)
+
+Built like `/deckle/`: the same opening (name, statement, standfirst, actions,
+facts table), the same two-column sections, the same close. Deliberately short.
+
+1. **Opening.** "Keep your AnkerMake M5 printing after the cloud is gone."
+   One action: *Source on GitHub*. Facts: price, runs on, printers, status.
+2. **Lead shot**: the Print page, captioned as a simulated printer.
+3. **What works today**: seven entries, each with its README caveat.
+4. **What is not done**: six entries, stated as plainly as the working ones and
+   given the same weight on the page. Never below a fold of marketing.
+5. **Second shot**: the G-code viewer, captioned as simulated.
+6. **Private by construction**: loopback only, no account, no telemetry, stock firmware.
+7. **Credit and affiliation.**
+8. Close: source and issues.
+
+### 18.3 Content rules for Unanchored
+
+- **Print control is simulation only.** Starting, pausing and stopping a print, and
+  the other printer controls, have never been validated on hardware. Never write
+  "control your printer" without that sentence beside it.
+- **Verified on a stock M5 only:** finding the printer on the LAN and the live
+  camera. Temperatures are verified through the vendor's MQTT; the local broker
+  still needs a hardware check. M5C support is simulation only.
+- **Not vendor-free yet:** first setup contacts the vendor once for the printer's
+  keys, and Wi-Fi setup for a new or reset printer needs the vendor app once.
+  Never "no vendor contact, ever".
+- **Failure detection** runs locally and was tested with recorded frames, not on a
+  printer. The G-code check has not been run on real output from every slicer.
+- **The upload host stores files. It never starts a print.**
+- **Nothing flashes firmware.** No Klipper, no firmware mod.
+- **Credit** the ankerctl and Ankermgmt protocol research. Not affiliated with
+  Anker, AnkerMake or eufyMake: say so on both pages.
+- **Company name** is written "Casa Vargas LLC" wherever the company is named.
+- **Screenshots** are the repo's `docs/img/print-dark.png` and `viewer-dark.png`:
+  the real dashboard against the simulated M5 from the project's lab. Every
+  placement says so. The address shown (192.168.1.10) is the simulator's.
+- **No app icon.** The project has none; do not invent one.
+- **The repo is private until launch.** The GitHub links 404 for visitors until
+  the owner makes it public. Merge this page with, or after, that switch.
+
+### 18.4 Also touched
+
+- `src/data/work.ts`: an Unanchored entry in the open-source group, with a plate.
+- `scripts/og-cards.mjs`: cards for `/unanchored/` and `/work/unanchored/`.
+- `public/llms.txt`, `public/llms-full.txt`: Unanchored facts.
+- `AGENTS.md`: the screenshot rule.

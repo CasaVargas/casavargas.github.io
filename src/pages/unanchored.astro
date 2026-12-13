@@ -1,0 +1,387 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Facts from '../components/ui/Facts.astro';
+import Shot from '../components/ui/Shot.astro';
+import { bySlug } from '../data/work';
+import printPage from '../assets/unanchored/print-dark.png';
+import viewer from '../assets/unanchored/viewer-dark.png';
+
+// Unanchored's product page: it has no domain of its own (PLAN.md §18). Built
+// like /deckle/, and deliberately short. Every claim comes from the "What works
+// today" table in the Unanchored README, checked 2026-12-13. Never: "control
+// your printer" without "tested in simulation only"; "no vendor contact, ever"
+// (first setup fetches keys once, Wi-Fi setup needs the vendor app once); M5C
+// as supported (simulation only); failure detection or slicer uploads as proven
+// on a printer (recorded frames and fixtures only); any firmware change. Both
+// screenshots show the simulated M5 from the project's lab and say so. The
+// company is written "Casa Vargas LLC". No em dashes.
+const item = bySlug('unanchored');
+
+const repo = 'https://github.com/prjoni99/Unanchored';
+
+const facts: [string, string][] = [
+  ['Price', 'Free and open source, MIT license. No subscription'],
+  ['Runs on', 'A Mac, for the dashboard and the printer connection. The archive and the G-code check need only Python 3.10 or newer'],
+  ['Printers', 'A stock AnkerMake or eufyMake M5. The M5C is simulation only'],
+  ['Status', 'Experimental. Starting, pausing and stopping a print is tested in simulation only, not on hardware'],
+];
+
+const works: [string, string][] = [
+  ['A sealed offline archive of the firmware, the slicer profiles and the open source tools, pinned by commit and SHA-256', 'Works. Verifying it needs no network.'],
+  ['Finding the printer on your LAN', 'Works on a stock M5.'],
+  ['The live camera, in a browser', 'Works on a stock M5.'],
+  ['Checking sliced G-code against the real firmware limits', 'Works. Not yet run on real output from every slicer.'],
+  ['An OctoPrint-shaped upload host for OrcaSlicer and PrusaSlicer', 'Works with test files. Not yet checked from a real slicer window. It keeps the file on your computer and never starts a print.'],
+  ['Print-failure detection with the Obico model, on your own computer', 'Runs locally. Tested with recorded frames, not yet on a printer.'],
+  ['One dark dashboard for temperatures, tuning, a guarded G-code console, a filament ledger, print history, notifications and Home Assistant sensors', 'Works. See below for what has not been checked on hardware.'],
+];
+
+const notDone: [string, string][] = [
+  ['Starting, pausing and stopping a print', 'Tested in simulation only. Not validated on hardware.'],
+  ['Live temperatures', 'Verified through the vendor’s MQTT. The fully local broker still needs a hardware check.'],
+  ['First setup', 'Contacts the vendor once, for the printer’s keys.'],
+  ['Wi-Fi setup for a new or reset printer', 'Still needs the vendor app once.'],
+  ['The M5C', 'Simulation only.'],
+  ['The slicing screen', 'Needs a Mac with Cura.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Unanchored',
+  alternateName: 'AnkerMake Liberator',
+  description: item.tagline,
+  url: 'https://casavargas.app/unanchored/',
+  codeRepository: repo,
+  operatingSystem: 'macOS',
+  applicationCategory: 'UtilitiesApplication',
+  license: 'https://opensource.org/license/mit',
+  author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<Layout
+  title="Unanchored | Keep your AnkerMake M5 printing after the cloud is gone"
+  description="Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. A free, open-source dashboard that runs on your own computer. MIT licensed. Print control is tested in simulation only."
+  ogImage="/og/unanchored.png"
+>
+  <JsonLd data={schema} />
+  <Nav />
+
+  <main id="main" class="un">
+    <section class="un-open" aria-labelledby="un-title">
+      <div class="wrap un-open__inner">
+        <p class="un-mark">Unanchored</p>
+
+        <h1 id="un-title" class="statement">
+          <span class="statement__line">Keep your AnkerMake M5 printing</span>
+          <span class="statement__line">after the cloud is gone.</span>
+        </h1>
+
+        <div class="un-open__body">
+          <p class="standfirst">
+            Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the
+            vendor’s servers, account or internet. Anker paused the line in 2025. “Anker” is
+            German for anchor, hence the name. It was formerly called AnkerMake Liberator.
+          </p>
+          <p class="un-actions">
+            <a class="un-button" href={repo} rel="noopener">Source on GitHub</a>
+            <a class="textlink" href="#un-not-done">What is not done</a>
+          </p>
+        </div>
+
+        <Facts rows={facts} class="un-open__facts" />
+      </div>
+    </section>
+
+    <figure class="wrap un-lead">
+      <Shot shot={item.plate!.shots[0]} width={1440} sizes="(max-width: 1200px) 100vw, 1120px" eager />
+      <figcaption class="un-caption ui">The Print page, shown with a simulated printer from the project’s lab, not a real one.</figcaption>
+    </figure>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-works">
+      <div>
+        <h2 id="un-works" class="un-h2">What works today</h2>
+        <p class="un-side">Each line says how far it has been checked. The project’s README is the record.</p>
+      </div>
+      <div class="un-table-wrap">
+        <table class="un-table">
+          <thead class="ui">
+            <tr><th scope="col">What</th><th scope="col">Where it stands</th></tr>
+          </thead>
+          <tbody>
+            {works.map(([what, state]) => (
+              <tr><th scope="row">{what}</th><td>{state}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-not-done">
+      <div>
+        <h2 id="un-not-done" class="un-h2">What is not done</h2>
+        <p class="un-side">Read this before you rely on it. A report from a real printer is the most useful thing anyone can add.</p>
+      </div>
+      <div class="un-table-wrap">
+        <table class="un-table">
+          <thead class="ui">
+            <tr><th scope="col">What</th><th scope="col">Where it stands</th></tr>
+          </thead>
+          <tbody>
+            {notDone.map(([what, state]) => (
+              <tr><th scope="row">{what}</th><td>{state}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <figure class="wrap un-figure">
+      <Shot shot={{ src: viewer, kind: 'screen', alt: 'Unanchored’s Files page in the dark theme: a sliced model drawn on an M5 bed with a layer slider at 400 of 400, extrusion path figures, and a file library that says it never starts a print' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <figcaption class="un-caption ui">The G-code viewer and file library, from the same simulated lab setup.</figcaption>
+    </figure>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-local">
+      <h2 id="un-local" class="un-h2">It runs on your computer</h2>
+      <div class="un-prose">
+        <p>
+          Unanchored runs on your own computer, and the dashboard binds to 127.0.0.1. There is
+          no account, no subscription and no telemetry. The printer stays stock: nothing here
+          flashes or changes its firmware.
+        </p>
+        <p>
+          It is free and open source under the MIT license, copyright Casa Vargas LLC.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-credit">
+      <h2 id="un-credit" class="un-h2">Credit</h2>
+      <div class="un-prose">
+        <p>
+          Unanchored builds on the ankerctl and Ankermgmt protocol research. It would not exist
+          without that work.
+        </p>
+        <p class="un-note">
+          Unanchored is not affiliated with Anker, AnkerMake or eufyMake.
+        </p>
+      </div>
+    </section>
+
+    <section class="un-close" aria-label="Get Unanchored">
+      <div class="wrap un-close__grid">
+        <p class="un-close__line">Unanchored is free and open source. Reports from real printers are welcome.</p>
+        <div class="un-close__actions">
+          <a class="un-button" href={repo} rel="noopener">Source on GitHub</a>
+          <p class="un-close__links">
+            <a class="textlink" href={`${repo}/issues`} rel="noopener">Issues</a>
+            <a class="textlink" href="/work/unanchored/">How it’s built</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* The same opening, section grid and close as /deckle/, so the two product
+     pages on this site read as one. */
+  .un-open__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+    padding-block: clamp(2.5rem, 8vh, 6rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  .un-mark {
+    grid-column: 1 / -1;
+    margin: 0 0 clamp(1.75rem, 4vh, 2.75rem);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .statement {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .statement__line { display: block; }
+
+  .un-open__body {
+    grid-column: 1 / span 6;
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+  }
+  .standfirst {
+    margin: 0;
+    max-width: 27em;
+    font-size: clamp(1.15rem, 1.55vw, 1.375rem);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+  .un-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.6rem;
+    margin: 2rem 0 0;
+    font-size: 1.0625rem;
+  }
+
+  :global(.un-open__facts) {
+    grid-column: 8 / -1;
+    align-self: end;
+    margin-top: clamp(2.5rem, 6vh, 4rem) !important;
+  }
+
+  .un-button {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    border-radius: 8px;
+    background: var(--color-ink);
+    color: var(--color-ground);
+    font-size: 0.975rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .un-button:hover { background: var(--color-ink-2); }
+
+  .un-lead,
+  .un-figure {
+    margin-block: 0;
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .un-figure :global(.frame),
+  .un-figure .un-caption { max-width: 56rem; margin-left: auto; }
+  .un-caption {
+    margin-top: 1rem;
+    color: var(--color-ink-3);
+  }
+
+  .un-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .un-section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: linear-gradient(var(--color-line), var(--color-line)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+    scroll-margin-top: 1rem;
+  }
+
+  .un-h2 {
+    margin: 0;
+    font-weight: 650;
+    font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .un-side {
+    margin: 1rem 0 0;
+    max-width: 20em;
+    color: var(--color-ink-3);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .un-prose { max-width: 36em; }
+  .un-prose > p {
+    margin: 0 0 1.2rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
+  .un-prose > p:last-child { margin-bottom: 0; }
+  .un-note { font-size: 1rem !important; color: var(--color-ink-3) !important; }
+
+  /* Both lists are the same two-column table, so what works and what does not
+     carry the same weight. */
+  .un-table-wrap { overflow-x: auto; }
+  .un-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .un-table thead th {
+    font-weight: 600;
+    color: var(--color-ink-3);
+    padding: 0 1.5rem 0.7rem 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  .un-table tbody th,
+  .un-table td {
+    padding: 0.8rem 1.5rem 0.8rem 0;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  .un-table tbody th { font-weight: 400; color: var(--color-ink); }
+  .un-table td { color: var(--color-ink-2); }
+  .un-table th:last-child,
+  .un-table td:last-child { padding-right: 0; }
+
+  .un-close {
+    background: var(--color-ground-deep);
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .un-close__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  .un-close__line {
+    margin: 0;
+    max-width: 22em;
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .un-close__actions { justify-self: end; }
+  .un-close__links {
+    display: flex;
+    gap: 1.2rem;
+    margin: 1.1rem 0 0;
+    font-size: 1.0625rem;
+  }
+
+  @media (max-width: 860px) {
+    .un-open__body,
+    :global(.un-open__facts) { grid-column: 1 / -1; }
+    .un-grid,
+    .un-close__grid { grid-template-columns: minmax(0, 1fr); }
+    .un-close__actions { justify-self: start; }
+  }
+
+  /* On a phone each row stacks: the thing, then where it stands. */
+  @media (max-width: 560px) {
+    .un-table thead { display: none; }
+    .un-table,
+    .un-table tbody,
+    .un-table tr,
+    .un-table tbody th,
+    .un-table td { display: block; }
+    .un-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--color-line); }
+    .un-table tr:first-child { border-top: 1px solid var(--color-line-strong); }
+    .un-table tbody th,
+    .un-table td { padding: 0; border: 0; }
+    .un-table tbody th { font-weight: 600; }
+    .un-table td { margin-top: 0.25rem; }
+  }
+</style>

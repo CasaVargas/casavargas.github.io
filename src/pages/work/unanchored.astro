@@ -1,0 +1,79 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Composition from '../../components/ui/Composition.astro';
+import Shot from '../../components/ui/Shot.astro';
+import { bySlug } from '../../data/work';
+import viewer from '../../assets/unanchored/viewer-dark.png';
+
+// Facts checked 2026-12-13 against the Unanchored README ("What works today")
+// and its docs. MIT, not GPL. Never: "control your printer" without "tested in
+// simulation only"; "no vendor contact, ever"; M5C as supported; failure
+// detection or slicer uploads as proven on a printer; any firmware change.
+// Firmware facts come from the published source and shipped firmware may
+// differ: say so. Screenshots show the simulated M5 from the project's lab.
+// Credit ankerctl and Ankermgmt. See PLAN.md §18.
+const item = bySlug('unanchored');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Unanchored',
+  alternateName: 'AnkerMake Liberator',
+  description: item.tagline,
+  url: 'https://casavargas.app/unanchored/',
+  codeRepository: 'https://github.com/prjoni99/Unanchored',
+  operatingSystem: 'macOS',
+  applicationCategory: 'UtilitiesApplication',
+  license: 'https://opensource.org/license/mit',
+  author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<CaseStudy
+  slug="unanchored"
+  ogImage="/og/work-unanchored.png"
+  title="Unanchored, a local dashboard for a stock AnkerMake M5 | CasaVargas"
+  description="How Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet: a sealed offline archive, one safety table for every printer command, and a simulated printer for tests. Free and open source, MIT licensed. Print control is tested in simulation only."
+  intro="Unanchored is a free, open-source set of tools and a dashboard for people who own an AnkerMake (now eufyMake) M5. It runs on your own computer and talks to a stock printer over your LAN. It was formerly called AnkerMake Liberator. “Anker” is German for anchor, hence the name. It is experimental: starting, pausing and stopping a print is tested in simulation only."
+  problem="Anker paused the AnkerMake line in 2025. The printers still work, but they lean on an app, an account and servers that nobody has promised to keep running. Unanchored aims for a stock printer that works with no vendor account and no internet connection. It is not there yet: first setup still contacts the vendor once for the printer’s keys, and Wi-Fi setup for a new or reset printer still needs the vendor app once."
+  features={[
+    { title: 'A sealed offline archive', body: 'Firmware, slicer profiles and the open source tools the printer depends on, pinned by commit and SHA-256. Verifying the copy needs no network.' },
+    { title: 'The printer on your LAN', body: 'It finds the printer on your network and shows the live camera in a browser. Both work on a stock M5.' },
+    { title: 'A G-code check', body: 'It checks a sliced file against the real firmware limits before you print. It has not yet been run on real output from every slicer.' },
+    { title: 'An upload host for your slicer', body: 'An OctoPrint-shaped upload host for OrcaSlicer and PrusaSlicer. It keeps the file on your computer and never starts a print. Tested with test files, not yet from a real slicer window.' },
+    { title: 'Print-failure detection', body: 'The Obico model runs on your own computer. Tested with recorded frames, not yet on a printer.' },
+    { title: 'One dark dashboard', body: 'Temperatures, tuning, a guarded G-code console, a filament ledger, print history, notifications and Home Assistant sensors. Its printer controls are tested in simulation only.' },
+  ]}
+  engineering={[
+    { title: 'One table decides every command', body: 'A single table allows, confirms or refuses each printer command, and one guarded path sends it. That path never retries. Every new control goes through both.' },
+    { title: 'A seal, not a download folder', body: 'Each lock file pins exact commits and SHA-256 values. Fetching writes the checksum file last, and that file is the seal: once it exists, fetch only verifies and never updates. Each lock seals its own directory, so adding one never invalidates another.' },
+    { title: 'A simulated printer', body: 'Printer control is tested against an in-memory M5 and M5C. The tests use the standard library only and never touch a printer or the network. That is also the limit of the claim: simulation is not hardware.' },
+    { title: 'Loopback only', body: 'The servers bind to 127.0.0.1. Nothing falls back to a vendor service by itself, and nothing starts, pauses or stops a print without an explicit, confirmed action.' },
+    { title: 'Limits read from the firmware source', body: 'Bed size and temperature limits in the G-code check come from the published firmware source. Shipped firmware may differ from that source, so the project says to confirm on your own printer.' },
+    { title: 'The printer stays stock', body: 'Nothing flashes or modifies firmware. There is no Klipper conversion.' },
+  ]}
+  record={[
+    ['License', 'MIT, copyright Casa Vargas LLC'],
+    ['Verified on a stock M5', 'A LAN session and live camera frames. Temperatures through the vendor’s MQTT'],
+    ['Simulation only', 'Starting, pausing and stopping a print, and everything on the M5C'],
+    ['Still needs the vendor', 'Once at first setup, for the printer’s keys. Once for Wi-Fi setup of a new or reset printer'],
+    ['Credits', 'Built on the ankerctl and Ankermgmt protocol research. Not affiliated with Anker, AnkerMake or eufyMake'],
+  ]}
+  closing="Unanchored is free and open source. The slicing screen needs a Mac with Cura."
+  schema={schema}
+>
+  <Composition slot="lead" plate={item.plate!} eager />
+  <div slot="figure" class="un-figure">
+    <Shot shot={{ src: viewer, kind: 'screen', alt: 'Unanchored’s Files page in the dark theme: a sliced model drawn on an M5 bed with a layer slider at 400 of 400, extrusion path figures, and a file library that says it never starts a print' }} width={1100} sizes="(max-width: 900px) 100vw, 60vw" />
+    <p class="un-figure__caption">The G-code viewer and file library, shown with a simulated printer from the project’s lab, not a real one.</p>
+  </div>
+</CaseStudy>
+
+<style>
+  .un-figure { max-width: 52rem; margin-left: auto; }
+  .un-figure__caption {
+    margin: 1rem 0 0;
+    color: var(--color-ink-2);
+  }
+</style>
