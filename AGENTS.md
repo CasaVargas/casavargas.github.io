@@ -152,7 +152,8 @@ is invisible to grep, diffing and CI. Rejected so far, and why:
   real dashboard against the simulated M5 from the project's lab (the address
   shown is the simulator's). Every placement is captioned as simulated, never
   as a real printer. It has no icon; do not invent one. Unanchored has no
-  domain, so `/unanchored/` is its product page (PLAN.md §18). Print control is
+  domain, so `/unanchored/` is its product page (PLAN.md §18); never enable
+  GitHub Pages on `CasaVargas/Unanchored`, or it claims that path. Print control is
   simulation only: never write that it controls a printer without saying so.
 
 ## SEO
