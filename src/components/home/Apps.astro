@@ -109,6 +109,16 @@ const external = (w: Work) => {
     row-gap: 1.1rem;
   }
 
+  /* An odd one out takes the whole row, shot beside text, so no cell sits
+     empty. Its shot keeps the width of the column above it. */
+  .app:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
   .app__well {
     display: grid;
     align-content: center;
@@ -165,5 +175,10 @@ const external = (w: Work) => {
   @media (max-width: 760px) {
     .apps__grid,
     .apps__building { grid-template-columns: 1fr; }
+    .app:last-child:nth-child(odd) {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      grid-template-columns: none;
+    }
   }
 </style>
