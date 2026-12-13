@@ -8,6 +8,7 @@ import Shot from '../components/ui/Shot.astro';
 import { bySlug } from '../data/work';
 import printPage from '../assets/unanchored/print-dark.png';
 import viewer from '../assets/unanchored/viewer-dark.png';
+import control from '../assets/unanchored/control-dark.png';
 
 // Unanchored's product page: it has no domain of its own (PLAN.md §18). Built
 // like /deckle/, and deliberately short. Every claim comes from the "What works
@@ -48,6 +49,18 @@ const notDone: [string, string][] = [
   ['The slicing screen', 'Needs a Mac with Cura.'],
 ];
 
+// From the README's "The M4899 T3 speed mode". Read from the published firmware
+// source; shipped firmware may differ, and the page says so.
+const speedMode: [string, string][] = [
+  ['OrcaSlicer built-in Anker profiles', 'Yes'],
+  ['Ankermgmt PrusaSlicer community profiles (AMCE)', 'Yes'],
+  ['Cura built-in AnkerMake M5 and M5C definitions', 'No'],
+  ['Ankermgmt Cura community profile', 'No'],
+  ['eufyMake’s own PrusaSlicer bundle (0.1.1)', 'No'],
+];
+
+const docs = (path: string) => `${repo}/blob/main/${path}`;
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -75,7 +88,14 @@ const schema = {
   <main id="main" class="un">
     <section class="un-open" aria-labelledby="un-title">
       <div class="wrap un-open__inner">
-        <p class="un-mark">Unanchored</p>
+        <p class="un-mark">
+          <svg class="un-mark__glyph" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+            <path d="M17 1 33 9 17 17 1 9Z" fill="currentColor" />
+            <path d="M1 14 17 22 33 14V20L17 28 1 20Z" fill="currentColor" opacity=".78" />
+            <path d="M1 24 17 32 33 24V29L17 37 1 29Z" fill="currentColor" opacity=".48" />
+          </svg>
+          <span>Unanchored</span>
+        </p>
 
         <h1 id="un-title" class="statement">
           <span class="statement__line">Keep your AnkerMake M5 printing</span>
@@ -90,6 +110,7 @@ const schema = {
           </p>
           <p class="un-actions">
             <a class="un-button" href={repo} rel="noopener">Source on GitHub</a>
+            <a class="textlink" href="#un-start">Start in three steps</a>
             <a class="textlink" href="#un-not-done">What is not done</a>
           </p>
         </div>
@@ -145,6 +166,91 @@ const schema = {
       <Shot shot={{ src: viewer, kind: 'screen', alt: 'Unanchored’s Files page in the dark theme: a sliced model drawn on an M5 bed with a layer slider at 400 of 400, extrusion path figures, and a file library that says it never starts a print' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
       <figcaption class="un-caption ui">The G-code viewer and file library, from the same simulated lab setup.</figcaption>
     </figure>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-speed">
+      <div>
+        <h2 id="un-speed" class="un-h2">The speed mode most profiles never send</h2>
+        <p class="un-side">The most useful thing found in the published firmware source, and easy to miss.</p>
+      </div>
+      <div class="un-prose">
+        <p>
+          In the published M5 firmware source, the printer boots into a slow legacy motion
+          mode: 250 mm/s and 2500 mm/s². The Anker command <code>M4899 T3</code> switches it
+          to 600 mm/s and 6000 mm/s². The setting is not saved. It resets at every boot, so
+          it has to be sent at the start of each print.
+        </p>
+        <div class="un-table-wrap">
+          <table class="un-table un-table--yesno">
+            <thead class="ui">
+              <tr><th scope="col">Slicer profile</th><th scope="col">Sends it</th></tr>
+            </thead>
+            <tbody>
+              {speedMode.map(([profile, sends]) => (
+                <tr><th scope="row">{profile}</th><td>{sends}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="un-note un-note--after">
+          Unanchored’s G-code check warns when a file starts printing without it. This comes
+          from reading the firmware source, and shipped firmware may differ from that source,
+          so confirm on your own printer.
+          <a class="textlink" href={`${repo}#the-m4899-t3-speed-mode`} rel="noopener">The details are in the README</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-start">
+      <div>
+        <h2 id="un-start" class="un-h2">Start in three steps</h2>
+        <p class="un-side">You need Python 3.10 or newer and Git. These steps need no printer, no Docker and no Python packages.</p>
+      </div>
+      <div class="un-prose">
+        <ol class="un-steps">
+          <li>
+            <h3>Get the code</h3>
+            <pre class="un-code"><code>git clone https://github.com/prjoni99/Unanchored.git
+cd Unanchored</code></pre>
+          </li>
+          <li>
+            <h3>Make your offline archive while the downloads still exist</h3>
+            <p>This needs internet once, then verifies with none. Copy the result to separate offline media.</p>
+            <pre class="un-code"><code>python3 tools/preserve.py fetch
+python3 tools/preserve.py verify</code></pre>
+          </li>
+          <li>
+            <h3>Check a sliced file before you print it</h3>
+            <pre class="un-code"><code>python3 tools/gcode_check.py part.gcode --model m5</code></pre>
+          </li>
+        </ol>
+        <p class="un-note">
+          Connecting to the printer is Mac-first and experimental. The
+          <a class="textlink" href={`${repo}#quick-start`} rel="noopener">README’s quick start</a>
+          carries on from here.
+        </p>
+      </div>
+    </section>
+
+    <figure class="wrap un-figure un-figure--left">
+      <Shot shot={{ src: control, kind: 'screen', alt: 'Unanchored’s Move and heat page in the dark theme: nozzle, bed and fan controls with a PLA preset, home and jog buttons, bed levelling, and a guarded G-code console, under a note that printer control has only been tested in simulation' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <figcaption class="un-caption ui">Move and heat, with the guarded console. Simulated printer. These controls have not been checked on hardware.</figcaption>
+    </figure>
+
+    <section class="wrap un-grid un-section" aria-labelledby="un-help">
+      <h2 id="un-help" class="un-h2">Own an M5 or an M5C?</h2>
+      <div class="un-prose">
+        <p>
+          A report from a real printer is the most useful thing anyone can add. Each control
+          has a short manual checklist in its guide. M5C support is built in simulation only
+          and needs a tester.
+        </p>
+        <p>
+          <a class="textlink" href={docs('docs/pain-points.md')} rel="noopener">What still needs a printer</a>,
+          the <a class="textlink" href={docs('docs/m5c.md')} rel="noopener">M5C checklist</a>, and
+          <a class="textlink" href={`${repo}/issues`} rel="noopener">where to report</a>.
+        </p>
+      </div>
+    </section>
 
     <section class="wrap un-grid un-section" aria-labelledby="un-local">
       <h2 id="un-local" class="un-h2">It runs on your computer</h2>
@@ -202,11 +308,17 @@ const schema = {
 
   .un-mark {
     grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     margin: 0 0 clamp(1.75rem, 4vh, 2.75rem);
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
+
+  /* The mark from the dashboard's own rail, in the page's ink. */
+  .un-mark__glyph { width: 1.75rem; height: auto; flex-shrink: 0; }
 
   .statement {
     grid-column: 1 / -1;
@@ -264,6 +376,8 @@ const schema = {
   }
   .un-figure :global(.frame),
   .un-figure .un-caption { max-width: 56rem; margin-left: auto; }
+  .un-figure--left :global(.frame),
+  .un-figure--left .un-caption { margin-left: 0; margin-right: auto; }
   .un-caption {
     margin-top: 1rem;
     color: var(--color-ink-3);
@@ -306,6 +420,7 @@ const schema = {
   }
   .un-prose > p:last-child { margin-bottom: 0; }
   .un-note { font-size: 1rem !important; color: var(--color-ink-3) !important; }
+  .un-note--after { margin-top: 0 !important; }
 
   /* Both lists are the same two-column table, so what works and what does not
      carry the same weight. */
@@ -334,6 +449,64 @@ const schema = {
   .un-table td { color: var(--color-ink-2); }
   .un-table th:last-child,
   .un-table td:last-child { padding-right: 0; }
+
+  /* Yes or no needs a narrow second column, not half the table. */
+  .un-table--yesno { table-layout: auto; }
+  .un-table--yesno th:last-child,
+  .un-table--yesno td:last-child { width: 6rem; white-space: nowrap; }
+  .un-prose > .un-table-wrap { margin: 1.6rem 0; }
+
+  .un-steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0 0 1.6rem;
+    padding: 0;
+    display: grid;
+    gap: 1.8rem;
+  }
+  .un-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+  .un-steps li > * { grid-column: 2; }
+  .un-steps li::before {
+    content: counter(step);
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--color-accent);
+  }
+  .un-steps h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .un-steps p {
+    margin: 0.4rem 0 0;
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Monospace is for commands a reader copies, nothing else (PLAN.md §13.3). */
+  code,
+  .un-code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  code { font-size: 0.88em; color: var(--color-ink); }
+  .un-code {
+    margin: 0.8rem 0 0;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    background: var(--color-ground-deep);
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  .un-code code { font-size: inherit; }
 
   .un-close {
     background: var(--color-ground-deep);
@@ -371,17 +544,17 @@ const schema = {
 
   /* On a phone each row stacks: the thing, then where it stands. */
   @media (max-width: 560px) {
-    .un-table thead { display: none; }
-    .un-table,
-    .un-table tbody,
-    .un-table tr,
-    .un-table tbody th,
-    .un-table td { display: block; }
-    .un-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--color-line); }
-    .un-table tr:first-child { border-top: 1px solid var(--color-line-strong); }
-    .un-table tbody th,
-    .un-table td { padding: 0; border: 0; }
-    .un-table tbody th { font-weight: 600; }
-    .un-table td { margin-top: 0.25rem; }
+    .un-table:not(.un-table--yesno) thead { display: none; }
+    .un-table:not(.un-table--yesno),
+    .un-table:not(.un-table--yesno) tbody,
+    .un-table:not(.un-table--yesno) tr,
+    .un-table:not(.un-table--yesno) tbody th,
+    .un-table:not(.un-table--yesno) td { display: block; }
+    .un-table:not(.un-table--yesno) tr { padding: 0.9rem 0; border-bottom: 1px solid var(--color-line); }
+    .un-table:not(.un-table--yesno) tr:first-child { border-top: 1px solid var(--color-line-strong); }
+    .un-table:not(.un-table--yesno) tbody th,
+    .un-table:not(.un-table--yesno) td { padding: 0; border: 0; }
+    .un-table:not(.un-table--yesno) tbody th { font-weight: 600; }
+    .un-table:not(.un-table--yesno) td { margin-top: 0.25rem; }
   }
 </style>

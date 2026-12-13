@@ -776,9 +776,19 @@ facts table), the same two-column sections, the same close. Deliberately short.
 4. **What is not done**: six entries, stated as plainly as the working ones and
    given the same weight on the page. Never below a fold of marketing.
 5. **Second shot**: the G-code viewer, captioned as simulated.
-6. **Private by construction**: loopback only, no account, no telemetry, stock firmware.
-7. **Credit and affiliation.**
-8. Close: source and issues.
+6. **The speed mode** (added 2026-12-13, second pass): `M4899 T3`, the README's own
+   table of which slicer profiles send it, and its caveat that this is read from the
+   published source and shipped firmware may differ.
+7. **Start in three steps**: clone, make the archive, check a file. A real sequence,
+   so it gets numbers, and commands in the system monospace (§13.3).
+8. **Third shot**: Move and heat, captioned as simulated and unchecked on hardware.
+9. **Own an M5 or an M5C?** The ask for reports from real printers.
+10. **Private by construction**: loopback only, no account, no telemetry, stock firmware.
+11. **Credit and affiliation.**
+12. Close: source and issues.
+
+The name carries the mark from the dashboard's own rail (three stacked layers), as
+inline SVG in the page's ink. It is the project's mark, not an app icon.
 
 ### 18.3 Content rules for Unanchored
 
@@ -798,12 +808,12 @@ facts table), the same two-column sections, the same close. Deliberately short.
 - **Credit** the ankerctl and Ankermgmt protocol research. Not affiliated with
   Anker, AnkerMake or eufyMake: say so on both pages.
 - **Company name** is written "Casa Vargas LLC" wherever the company is named.
-- **Screenshots** are the repo's `docs/img/print-dark.png` and `viewer-dark.png`:
+- **Screenshots** are the repo's `docs/img/print-dark.png`, `viewer-dark.png` and
+  `control-dark.png`:
   the real dashboard against the simulated M5 from the project's lab. Every
   placement says so. The address shown (192.168.1.10) is the simulator's.
 - **No app icon.** The project has none; do not invent one.
-- **The repo is private until launch.** The GitHub links 404 for visitors until
-  the owner makes it public. Merge this page with, or after, that switch.
+- **The repo went public on 2026-12-13**, so the GitHub links resolve.
 
 ### 18.4 Also touched
 
