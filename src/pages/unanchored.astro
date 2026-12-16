@@ -25,7 +25,7 @@ const item = bySlug('unanchored');
 const repo = 'https://github.com/CasaVargas/Unanchored';
 
 const facts: [string, string][] = [
-  ['Price', 'Free and open source, MIT license. No subscription'],
+  ['Price', 'Free and open source, AGPL-3.0 license. No subscription'],
   ['Runs on', 'A Mac, for the dashboard and the printer connection. The archive and the G-code check need only Python 3.10 or newer'],
   ['Printers', 'A stock AnkerMake or eufyMake M5. The M5C is simulation only'],
   ['Status', 'Experimental. Starting, pausing and stopping a print is tested in simulation only, not on hardware'],
@@ -72,7 +72,7 @@ const schema = {
   codeRepository: repo,
   operatingSystem: 'macOS',
   applicationCategory: 'UtilitiesApplication',
-  license: 'https://opensource.org/license/mit',
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
@@ -80,7 +80,7 @@ const schema = {
 
 <Layout
   title="Unanchored | Keep your AnkerMake M5 printing after the cloud is gone"
-  description="Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. A free, open-source dashboard that runs on your own computer. MIT licensed. Print control is tested in simulation only."
+  description="Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. A free, open-source dashboard that runs on your own computer. AGPL-3.0 licensed. Print control is tested in simulation only."
   ogImage="/og/unanchored.png"
   favicon="/unanchored/favicon.svg"
   appleTouchIcon="/unanchored/apple-touch-icon.png"
@@ -260,7 +260,7 @@ python3 tools/preserve.py verify</code></pre>
           flashes or changes its firmware.
         </p>
         <p>
-          It is free and open source under the MIT license, copyright Casa Vargas LLC.
+          It is free and open source under the AGPL-3.0 license, copyright Casa Vargas LLC.
         </p>
       </div>
     </section>

@@ -748,7 +748,7 @@ reader honesty still apply.
 ## 18. Unanchored (added 2026-12-13, ahead of its open-source launch)
 
 Unanchored (formerly AnkerMake Liberator) keeps a stock AnkerMake / eufyMake M5
-printer usable without the vendor's servers, account or internet. It is free, MIT
+printer usable without the vendor's servers, account or internet. It is free, AGPL-3.0
 licensed, copyright Casa Vargas LLC. Like Deckle it has no domain, so this site
 carries its product page. Source of truth for every claim: the "What works today"
 table in the Unanchored repo's `README.md`.

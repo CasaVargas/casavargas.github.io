@@ -228,7 +228,7 @@ export const work: Work[] = [
     group: 'open-source',
     runsOn: ['macOS'],
     builtWith: ['Python', 'HTML', 'JavaScript'],
-    price: 'Free and open source (MIT)',
+    price: 'Free and open source (AGPL-3.0)',
     links: [
       { label: 'Visit the Unanchored page', url: '/unanchored/' },
       { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/Unanchored' },
