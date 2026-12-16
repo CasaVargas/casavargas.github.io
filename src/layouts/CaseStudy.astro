@@ -31,6 +31,8 @@ interface Props {
   /** Structured data beyond the breadcrumb. */
   schema?: Record<string, unknown> | Record<string, unknown>[];
   ogImage?: string;
+  favicon?: string;
+  appleTouchIcon?: string;
 }
 
 const {
@@ -46,6 +48,8 @@ const {
   closing,
   schema,
   ogImage = `/og/${slug}.png`,
+  favicon,
+  appleTouchIcon,
 } = Astro.props;
 
 const item = bySlug(slug);
@@ -61,7 +65,7 @@ const facts: [string, string][] = [
 ];
 ---
 
-<Layout title={title} description={description} ogImage={ogImage}>
+<Layout title={title} description={description} ogImage={ogImage} favicon={favicon} appleTouchIcon={appleTouchIcon}>
   {schema && <JsonLd data={schema} />}
   <Nav />
 

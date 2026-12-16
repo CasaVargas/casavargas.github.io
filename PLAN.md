@@ -814,7 +814,7 @@ inline SVG in the page's ink. It is the project's mark, not an app icon.
   `control-dark.png`:
   the real dashboard against the simulated M5 from the project's lab. Every
   placement says so. The address shown (192.168.1.10) is the simulator's.
-- **No app icon.** The project has none; do not invent one.
+- **App icon:** the nozzle anchor from the repo's `docs/brand/` (2026-12). Copy it from there; never redraw it.
 - **The repo is public** at `https://github.com/CasaVargas/Unanchored` (2026-12-13).
 
 ### 18.4 Also touched

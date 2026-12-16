@@ -6,6 +6,7 @@ import onescribeIcon from '../assets/icons/onescribe.png';
 import debridIcon from '../assets/icons/debrid.png';
 import deckleIcon from '../assets/icons/deckle.png';
 import nimbusIcon from '../assets/icons/nimbus.png';
+import unanchoredIcon from '../assets/icons/unanchored.png';
 
 import beltrTv from '../assets/beltr/tv-scoring.jpg';
 import beltrJoin from '../assets/beltr/phone-join-bezel.webp';
@@ -232,7 +233,8 @@ export const work: Work[] = [
       { label: 'Visit the Unanchored page', url: '/unanchored/' },
       { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/Unanchored' },
     ],
-    // No icon: the project has none (PLAN.md §18.3). The shot is the real
+    icon: unanchoredIcon,
+    // The nozzle anchor icon from the repo's docs/brand/ (2026-12). The shot is the real
     // dashboard against the simulated M5 from the project's lab, never a real
     // printer; the credit says so wherever the plate appears.
     plate: {
