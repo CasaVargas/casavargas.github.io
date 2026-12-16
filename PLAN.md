@@ -748,7 +748,7 @@ reader honesty still apply.
 ## 18. Unanchored (added 2026-12-13, ahead of its open-source launch)
 
 Unanchored (formerly AnkerMake Liberator) keeps a stock AnkerMake / eufyMake M5
-printer usable without the vendor's servers, account or internet. It is free, MIT
+printer usable without the vendor's servers, account or internet. It is free, AGPL-3.0
 licensed, copyright Casa Vargas LLC. Like Deckle it has no domain, so this site
 carries its product page. Source of truth for every claim: the "What works today"
 table in the Unanchored repo's `README.md`.
@@ -814,7 +814,7 @@ inline SVG in the page's ink. It is the project's mark, not an app icon.
   `control-dark.png`:
   the real dashboard against the simulated M5 from the project's lab. Every
   placement says so. The address shown (192.168.1.10) is the simulator's.
-- **No app icon.** The project has none; do not invent one.
+- **App icon:** the nozzle anchor from the repo's `docs/brand/` (2026-12). Copy it from there; never redraw it.
 - **The repo is public** at `https://github.com/CasaVargas/Unanchored` (2026-12-13).
 
 ### 18.4 Also touched

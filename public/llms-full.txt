@@ -91,7 +91,7 @@ On the record: GPL-3.0-or-later. First release 0.1.0 on 19 October 2026; 0.12.0 
 
 Product page: https://casavargas.app/unanchored/ | Repo: https://github.com/CasaVargas/Unanchored | How it's built: https://casavargas.app/work/unanchored/
 
-Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. Anker paused the line in 2025. "Anker" is German for anchor, hence the name; it was formerly called AnkerMake Liberator. It runs on the owner's own computer and the dashboard binds to 127.0.0.1. Free and open source under the MIT license, copyright Casa Vargas LLC. No subscription, no telemetry. Nothing flashes or changes the printer's firmware. It is experimental.
+Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. Anker paused the line in 2025. "Anker" is German for anchor, hence the name; it was formerly called AnkerMake Liberator. It runs on the owner's own computer and the dashboard binds to 127.0.0.1. Free and open source under the AGPL-3.0 license, copyright Casa Vargas LLC. No subscription, no telemetry. Nothing flashes or changes the printer's firmware. It is experimental.
 
 What works today:
 - A sealed offline archive of the firmware, the slicer profiles and the open source tools, pinned by commit and SHA-256. Verifying it needs no network.

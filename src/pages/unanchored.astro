@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -24,7 +25,7 @@ const item = bySlug('unanchored');
 const repo = 'https://github.com/CasaVargas/Unanchored';
 
 const facts: [string, string][] = [
-  ['Price', 'Free and open source, MIT license. No subscription'],
+  ['Price', 'Free and open source, AGPL-3.0 license. No subscription'],
   ['Runs on', 'A Mac, for the dashboard and the printer connection. The archive and the G-code check need only Python 3.10 or newer'],
   ['Printers', 'A stock AnkerMake or eufyMake M5. The M5C is simulation only'],
   ['Status', 'Experimental. Starting, pausing and stopping a print is tested in simulation only, not on hardware'],
@@ -71,7 +72,7 @@ const schema = {
   codeRepository: repo,
   operatingSystem: 'macOS',
   applicationCategory: 'UtilitiesApplication',
-  license: 'https://opensource.org/license/mit',
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
@@ -79,8 +80,10 @@ const schema = {
 
 <Layout
   title="Unanchored | Keep your AnkerMake M5 printing after the cloud is gone"
-  description="Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. A free, open-source dashboard that runs on your own computer. MIT licensed. Print control is tested in simulation only."
+  description="Unanchored keeps a stock AnkerMake or eufyMake M5 3D printer usable without the vendor's servers, account or internet. A free, open-source dashboard that runs on your own computer. AGPL-3.0 licensed. Print control is tested in simulation only."
   ogImage="/og/unanchored.png"
+  favicon="/unanchored/favicon.svg"
+  appleTouchIcon="/unanchored/apple-touch-icon.png"
 >
   <JsonLd data={schema} />
   <Nav />
@@ -89,11 +92,7 @@ const schema = {
     <section class="un-open" aria-labelledby="un-title">
       <div class="wrap un-open__inner">
         <p class="un-mark">
-          <svg class="un-mark__glyph" viewBox="0 0 34 38" fill="none" aria-hidden="true">
-            <path d="M17 1 33 9 17 17 1 9Z" fill="currentColor" />
-            <path d="M1 14 17 22 33 14V20L17 28 1 20Z" fill="currentColor" opacity=".78" />
-            <path d="M1 24 17 32 33 24V29L17 37 1 29Z" fill="currentColor" opacity=".48" />
-          </svg>
+          <Image src={item.icon!} alt="" widths={[48, 96]} sizes="48px" format="webp" quality={84} loading="eager" class="un-mark__icon" />
           <span>Unanchored</span>
         </p>
 
@@ -261,7 +260,7 @@ python3 tools/preserve.py verify</code></pre>
           flashes or changes its firmware.
         </p>
         <p>
-          It is free and open source under the MIT license, copyright Casa Vargas LLC.
+          It is free and open source under the AGPL-3.0 license, copyright Casa Vargas LLC.
         </p>
       </div>
     </section>
@@ -317,8 +316,8 @@ python3 tools/preserve.py verify</code></pre>
     letter-spacing: -0.01em;
   }
 
-  /* The mark from the dashboard's own rail, in the page's ink. */
-  .un-mark__glyph { width: 1.75rem; height: auto; flex-shrink: 0; }
+  /* The app icon, the nozzle anchor from the repo's docs/brand/. */
+  .un-mark__icon { width: 3rem; height: 3rem; border-radius: 22.5%; flex-shrink: 0; }
 
   .statement {
     grid-column: 1 / -1;

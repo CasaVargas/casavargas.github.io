@@ -4,6 +4,9 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogType?: string;
+  /** Tab icon; a product page passes its own. */
+  favicon?: string;
+  appleTouchIcon?: string;
 }
 
 const {
@@ -11,6 +14,8 @@ const {
   description = 'CasaVargas makes apps for the Mac, iPhone, iPad, Apple TV, Windows and Linux. No subscriptions: each app is paid for once, and several are free and open source.',
   ogImage = '/og/casavargas.png',
   ogType = 'website',
+  favicon = '/casavargas-logo-orange.svg',
+  appleTouchIcon,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -44,7 +49,8 @@ const absoluteOgImage = new URL(ogImage, Astro.site).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
 
-    <link rel="icon" type="image/svg+xml" href="/casavargas-logo-orange.svg" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    {appleTouchIcon && <link rel="apple-touch-icon" href={appleTouchIcon} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{title}</title>
 
