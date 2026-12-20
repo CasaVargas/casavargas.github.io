@@ -3,17 +3,15 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import JsonLd from '../../components/JsonLd.astro';
-import Card from '../../components/ui/Card.astro';
-import cardInterest from '../../assets/deckle/cards/05-a-crossword-about-anything.png';
-import cardAi from '../../assets/deckle/cards/06-ai-on-your-mac.png';
-import cardInk from '../../assets/deckle/cards/12-puzzle-books-in-ink.png';
+import Shot from '../../components/ui/Shot.astro';
+import books from '../../assets/deckle/app/books-library.jpg';
 
 // What's new in Deckle, release by release, in plain words. The source is the
 // repo's CHANGELOG.md at the version named; nothing here is promised ahead of a
 // tag. Same rules as /deckle/: fictional demo data in every shot, no DRM talk,
 // Kindle Previewer is Amazon's, no em dashes.
 const repo = 'https://github.com/CasaVargas/deckle';
-const release = `${repo}/releases/tag/v0.12.0`;
+const release = `${repo}/releases/tag/v0.16.2`;
 const download = `${repo}/releases/latest`;
 
 interface Item { title: string; body: string }
@@ -21,32 +19,26 @@ interface Theme { id: string; title: string; why?: string; items: Item[] }
 
 const themes: Theme[] = [
   {
-    id: 'puzzles',
-    title: 'A Puzzles tab, and books about what you love',
-    why: 'Puzzle books were a command. Now they are a tab, with four more kinds, and a crossword can be about your own interests.',
+    id: 'books', title: 'A closer look at your books',
     items: [
-      { title: 'Type an interest, get a crossword about it.', body: 'A theme for a crossword or word search: your interest sections (pick which) or the whole week’s paper, with the week’s headline words as answers and the headline as the clue; the words you looked up on the Kindle, clued with the definition you tapped; your cookbook’s dishes and ingredients; your own list; or a subject the AI writes about, words and clues both.' },
-      { title: 'Clues in a style.', body: 'With the AI on, any crossword’s clues can be rewritten as trivia, cryptic, or for a kid, one request a puzzle, every clue checked so it never names its answer. A puzzle whose request fails keeps its plain clues.' },
-      { title: 'Seven kinds.', body: 'Crossword, word search and sudoku, and now word ladders (three a page, the rungs by difficulty), cryptograms (public domain quotes or your own, letters given by difficulty, a key to work in), nonograms (Deckle’s pictures and shapes, every one solvable by line logic, or your own photo as the first puzzle) and mazes (6 to 40 a side, the path drawn in the answers).' },
-      { title: 'The tab.', body: 'Pick a kind, size, difficulty, count, screen and title, and watch the first page as it will print. Every book is kept with the options that made it, so Make again gives the same book; Send copies it to the plugged-in Kindle and Save a copy puts it in a folder. The same on the command line: deckle puzzles crossword --theme interests --clues trivia.' },
+      { title: 'Browse by cover.', body: 'Books gives covers more room and marks gaps in a series right where the missing volumes belong. Drop a book into the empty To send queue to get started.' },
+      { title: 'Keep the details you entered.', body: 'Changing a title keeps the series and separate authors. If Deckle can’t read the library index, it keeps the file for recovery.' },
+      { title: 'Add a scanned PDF.', body: 'It appears in the queue before Deckle renders the pages. For PDFs with selectable text, Deckle reads two-column pages in column order.' },
     ],
   },
   {
-    id: 'ai',
-    title: 'An AI on your own Mac, with nothing to configure',
-    why: 'Running a local model used to mean a terminal, a model name and a context size you had to know about. Now it is a checklist.',
+    id: 'paper', title: 'The Daily on your reader',
     items: [
-      { title: 'Settings, AI.', body: 'One page for where the AI runs, for X-Ray, chapter recaps, the paper’s editor and puzzle clues alike: Off, On this Mac, or A service online. On this Mac fills itself in: Ollama running (with a Get Ollama button and a check every few seconds until it answers), the model installed (Download, with a progress bar and a Stop), and Try it. Advanced lists every model Ollama has and takes an address for Ollama on another computer.' },
-      { title: 'Ollama, spoken natively.', body: 'Deckle talks to Ollama’s own API instead of its OpenAI-compatible shim, so it sets the context size itself (the paper’s editor used to overflow Ollama’s default silently), turns thinking off, holds the model to a schema, and needs no key. The model is qwen3:4b, or qwen3:8b on a machine with 16 GB or more. On the command line, deckle llm check says what is missing and deckle llm pull downloads the model.' },
-      { title: 'One setting for the paper too.', body: 'A paper’s editor now runs where Settings, AI says, so there is nothing to copy between Books and the Daily. A paper that names its own provider keeps it, under Advanced on its sheet.' },
-      { title: 'In Docker.', body: 'An Ollama service beside Deckle behind the ai profile, so the web app’s checklist works in the container with the address left blank.' },
+      { title: 'Write on the paper.', body: 'In Devices, open This Kindle and choose PDF for a Scribe. A Colorsoft keeps the photos in colour.' },
+      { title: 'Choose a news edition.', body: 'Pick a different country’s Google News edition for each place, interest or topic. Your local news and the news from home can share a front page.' },
+      { title: 'Give a missed edition another chance.', body: 'In Docker, a failed afternoon edition or one delayed by another paper gets another try within six hours of press time. If every destination fails, the run reports a failure.' },
     ],
   },
   {
-    id: 'welcome',
-    title: 'The welcome shows the back pages',
+    id: 'devices', title: 'Readers and settings',
     items: [
-      { title: 'A fourth page in the first-launch tour.', body: 'The Mini with yesterday’s headlines as its answers, the word search, the word ladder, the almanac, the horoscope and On this day, how a Kindle’s notes mark the answers, the puzzle books to write on, From Your Shelf, and the AI model, with a link straight to Settings, AI.' },
+      { title: 'Manage more than one reader.', body: 'The Kindle tab is now Devices. Choose a connected Kindle, Kobo, PocketBook or reMarkable to browse and back up its books.' },
+      { title: 'Keep your settings.', body: 'Deckle preserves a damaged settings file instead of overwriting it. On desktop, AI and cookbook image keys move into the system keychain.' },
     ],
   },
 ];
@@ -54,17 +46,17 @@ const themes: Theme[] = [
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'What’s new in Deckle 0.12',
-  datePublished: '2026-11-03',
+  headline: 'What’s new in Deckle 0.16.2',
+  datePublished: '2026-12-20',
   url: 'https://casavargas.app/deckle/whats-new/',
-  about: { '@type': 'SoftwareApplication', name: 'Deckle', softwareVersion: '0.12.0', url: 'https://casavargas.app/deckle/' },
+  about: { '@type': 'SoftwareApplication', name: 'Deckle', softwareVersion: '0.16.2', url: 'https://casavargas.app/deckle/' },
   author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
 };
 ---
 
 <Layout
-  title="What’s new in Deckle 0.12 | A crossword about anything, and an AI on your own Mac"
-  description="Deckle 0.12 adds a Puzzles tab with seven kinds of book to solve in ink, crosswords themed on your interests, the week’s paper, your looked-up words, your cookbook or a subject an AI writes, and a Settings, AI page that sets up a local model through Ollama by itself. In plain words."
+  title="What’s new in Deckle 0.16.2 | Books, Devices and the Daily"
+  description="Explore the new Books shelf, manage connected readers, write on a Scribe edition and see how Deckle retries missed papers."
   ogImage="/og/deckle-hero.jpg"
 >
   <JsonLd data={schema} />
@@ -73,14 +65,13 @@ const schema = {
   <main id="main" class="wn">
     <header class="wrap wn-head">
       <p class="wn-crumb"><a class="textlink" href="/deckle/">Deckle</a></p>
-      <h1 class="wn-title">What’s new in 0.12</h1>
+      <h1 class="wn-title">What’s new in 0.16.2</h1>
       <p class="wn-lede">
-        Released 3 November 2026, the day after 0.11. A fifth tab makes puzzle books about what
-        you love, and the AI that clues them runs on your own Mac from a page that sets itself
-        up. Everything below is in the download; nothing is promised ahead of it.
+        Deckle 0.16.2 arrived on 20 December 2026. Here’s what changed since 0.12,
+        from the redesigned Books shelf to more reliable delivery of your Daily.
       </p>
       <p class="wn-actions">
-        <a class="wn-button" href={download} rel="noopener">Download 0.12</a>
+        <a class="wn-button" href={download} rel="noopener">Download 0.16.2</a>
         <a class="textlink" href={release} rel="noopener">The release on GitHub</a>
         <a class="textlink" href="/deckle/#dk-readers">What each reader gets</a>
       </p>
@@ -89,7 +80,7 @@ const schema = {
       </nav>
     </header>
 
-    {themes.map((t, i) => (
+    {themes.map((t) => (
       <>
         <section class="wrap wn-theme" id={t.id} aria-labelledby={`${t.id}-h`}>
           <div class="wn-theme__side">
@@ -106,19 +97,9 @@ const schema = {
           </dl>
         </section>
 
-        {t.id === 'puzzles' && (
-          <>
-            <div class="wrap wn-figure">
-              <Card src={cardInterest} alt="Type an interest, get a crossword about it: the subject field reads Star Wars, theme chips for your interests, this week’s paper, words you looked up, your cookbook and your own list, clue styles plain, trivia, cryptic and for a kid, and a Kindle Scribe showing the crossword inked in" width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
-            </div>
-            <div class="wrap wn-figure wn-figure--left">
-              <Card src={cardInk} alt="Seven kinds of puzzle book, solved in ink: crossword, word search, sudoku, word ladder, cryptogram, nonogram from your own photo, and maze, with a Kindle Scribe showing a nonogram half shaded in pen" width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
-            </div>
-          </>
-        )}
-        {t.id === 'ai' && (
+        {t.id === 'books' && (
           <div class="wrap wn-figure">
-            <Card src={cardAi} alt="AI on your own Mac: the Settings, AI page with Off, On this Mac and A service online, and the On this Mac checklist with Ollama running, the model downloaded and Try it" width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+            <Shot shot={{ src: books, kind: 'window', alt: 'Books with a shelf of novels and three queued for a Kindle Paperwhite. Sample data.' }} />
           </div>
         )}
       </>
@@ -127,6 +108,10 @@ const schema = {
     <section class="wrap wn-earlier" aria-labelledby="wn-earlier">
       <h2 id="wn-earlier" class="wn-h2">Earlier</h2>
       <dl class="wn-items wn-items--earlier">
+        <div><dt>0.15</dt><dd>Google News editions by country and section.</dd></div>
+        <div><dt>0.14</dt><dd>Colour photos on Colorsoft and two-column PDF reading order.</dd></div>
+        <div><dt>0.13</dt><dd>The Devices tab and a PDF edition for the Kindle Scribe.</dd></div>
+        <div><dt>0.12, 3 November</dt><dd>Seven kinds of puzzle books, themed crosswords and guided local AI setup.</dd></div>
         <div><dt>0.11, 2 November</dt><dd>Books and the paper to a reMarkable over Wi-Fi, comics and manga fitted to every reader, the first puzzle books to solve in ink, AI recaps without spoilers, KOReader served and managed, the bridge to calibre, and a Who’s who page on a Kobo or PocketBook.</dd></div>
         <div><dt>0.10, 30 October</dt><dd>Deckle on Linux: a container that prints the paper headless and serves the app to a browser, email-only papers without Kindle Previewer, and a new icon.</dd></div>
         <div><dt>0.9, 28 October</dt><dd>No more console windows on Windows, Save recipe on sites that block apps, and a plain word when a site refuses Deckle.</dd></div>

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -12,7 +12,9 @@ import { bySlug } from '../data/work';
 import daily from '../assets/deckle/app/daily-today.jpg';
 import kindleShelf from '../assets/deckle/app/kindle-shelf.jpg';
 import settingsOnline from '../assets/deckle/app/settings-online.jpg';
-import delivery from '../assets/deckle/delivery.png';
+import delivery from '../assets/deckle/app/daily-delivery.jpg';
+import library from '../assets/deckle/app/books-library.jpg';
+import sections from '../assets/deckle/app/daily-sections.jpg';
 import comic from '../assets/deckle/books-comic.png';
 import koreader from '../assets/deckle/koreader.png';
 import welcome from '../assets/deckle/welcome.png';
@@ -41,10 +43,10 @@ import cardKitchen from '../assets/deckle/cards/18-the-kitchen-book.png';
 
 // Deckle's product page: it has no domain of its own. The fun comes first (a
 // crossword about anything, puzzle books in ink, the back pages, comics, the AI
-// on your own Mac), then the paper, then the housekeeping (books, the Kindle
+// on your own Mac), then the paper, then the housekeeping (books, the Devices
 // tab, KOReader, calibre, the Kitchen Book, privacy). Every claim comes from the
 // Deckle README, docs/daily.md, docs/puzzle-books.md, docs/devices.md and
-// CHANGELOG.md at 0.12.0 (2026-11-03). The feature cards are the ones in the
+// CHANGELOG.md at 0.16.2 (2026-12-20). The feature cards are the ones in the
 // marketing repo (deckle/feature-cards); their device drawings are code, their
 // book titles invented, and cards 9 to 11 carry public domain art credited in
 // small type. The paper imagery is a demo edition built by Deckle's own code,
@@ -58,12 +60,22 @@ const repo = 'https://github.com/CasaVargas/deckle';
 const download = `${repo}/releases/latest`;
 const docs = (path: string) => `${repo}/blob/main/${path}`;
 
+const screens = await Promise.all([
+  { name: 'Books', src: library, alt: 'A shelf of illustrated covers and three novels queued for a Kindle Paperwhite.', caption: 'Browse by cover and line up books to send together.' },
+  { name: 'Daily', src: daily, alt: 'Tomorrow’s front page, the next press time and this week’s reading.', caption: 'Check tomorrow’s headlines and change when the paper goes to press.' },
+  { name: 'Sections', src: sections, alt: 'The order of the weather, local news, reading and puzzles in the paper.', caption: 'Choose what goes into the paper and drag sections into reading order.' },
+  { name: 'Devices', src: kindleShelf, alt: 'A Kindle Paperwhite with four books in progress, highlights and available upgrades.', caption: 'See where you left off and which books you can upgrade.' },
+].map(async screen => ({
+  ...screen,
+  full: (await getImage({ src: screen.src, width: 1600, format: 'webp', quality: 76 })).src,
+})));
+
 const facts: [string, string][] = [
   ['Price', 'Free and open source, GPL-3.0-or-later'],
   ['Runs on', 'macOS 14 or later (Apple silicon and Intel), Windows 11, and Linux as a container that prints the paper and serves the app to a browser'],
   ['Readers', 'Kindle, Kindle Scribe, Kobo, PocketBook, reMarkable, anything running KOReader, and any folder for a Boox or an iPad'],
   ['Needs', 'Kindle Previewer 4, free from Amazon, for Kindle books only. Ollama, free, for the AI on your own computer'],
-  ['Status', 'Version 0.12.0. Verified on a Kindle Scribe (2024) and a Kindle Paperwhite; Kobo, PocketBook and reMarkable are checked against simulated devices so far.'],
+  ['Status', 'Version 0.16.2. Verified on a Kindle Scribe (2024) and a Kindle Paperwhite; Kobo, PocketBook and reMarkable are checked against simulated devices so far.'],
 ];
 
 const themes = [
@@ -82,7 +94,7 @@ const kinds = [
 
 const paper = [
   { title: 'The front page is the cover', body: 'Deckle sets a front page every morning, with the masthead, the date, the weather and the lead headlines, and makes it the cover. Your reader’s library tile is today’s paper. Ten masthead faces to choose from.' },
-  { title: 'Whole stories, with photos', body: 'Every story comes in full, pulled from the publisher the way Reader View does, with its photos turned grayscale for e-ink and kept in colour for a Paper Pro or a tablet. Nothing sends you to a browser. A story behind a paywall runs as a brief.' },
+  { title: 'Whole stories, with photos', body: 'Every story comes in full, pulled from the publisher the way Reader View does, with its photos turned grayscale for e-ink and kept in colour for a Colorsoft, Paper Pro or tablet. Nothing sends you to a browser. A story behind a paywall runs as a brief.' },
   { title: 'Your town, your feeds, your interests', body: 'The weather from Open-Meteo, local news for your town and any other place you care about, each RSS or Atom feed as its own section, and interests: a topic searched every morning and kept only when a headline actually names it.' },
   { title: 'Tomorrow’s paper, so far', body: 'The Daily tab opens on the next edition: a press bar with a countdown and a Stop the presses button, a live sketch of the front page that fills in as you save articles, a page plan you drag to reorder, and the week’s reads.' },
   { title: 'From Your Shelf', body: 'A page drawn from your own reader: the books you are in the middle of, a past highlight, and the words you looked up this week. It stays on your computer, and one button forgets it.' },
@@ -91,10 +103,10 @@ const paper = [
   { title: 'An editor, if you want one', body: 'Off by default. Turned on, the AI from Settings, AI folds the same story from several feeds into one, writes short section briefs and scores interest stories. Its text is labelled; the stories are never rewritten.' },
 ];
 
-// The per-reader matrix, from the README's "What each reader gets" (0.12.0).
+// The per-reader matrix, from the README's "What each reader gets" (0.16.2).
 const readers = ['Kindle, USB', 'Kindle, email', 'Kindle Scribe', 'Kobo', 'PocketBook', 'reMarkable', 'KOReader, Wi-Fi', 'A folder'];
 const matrix: [string, string[]][] = [
-  ['The paper', ['KFX', 'EPUB, Amazon sets it', 'KFX over MTP', 'KEPUB', 'EPUB', 'PDF, colour on a Paper Pro', 'EPUB or KEPUB', 'EPUB, KEPUB, PDF or bundle']],
+  ['The paper', ['KFX', 'EPUB, Amazon sets it', 'KFX or a PDF to write on', 'KEPUB', 'EPUB', 'PDF, colour on a Paper Pro', 'EPUB or KEPUB', 'EPUB, KEPUB, PDF or bundle']],
   ['Crossword and word search', ['yes, scored from your notes', 'yes', 'yes, no score', 'yes', 'yes', 'yes', 'yes', 'yes']],
   ['How far you read', ['yes', '', 'yes', 'with KOReader', 'with KOReader', '', 'yes, by sync', '']],
   ['Highlights read back', ['yes', '', 'not yet', 'yes', 'with KOReader', '', 'over USB or a synced folder', 'KOReader’s']],
@@ -156,7 +168,7 @@ const schema = {
   url: 'https://casavargas.app/deckle/',
   downloadUrl: download,
   codeRepository: repo,
-  softwareVersion: '0.12.0',
+  softwareVersion: '0.16.2',
   operatingSystem: 'macOS, Windows, Linux',
   applicationCategory: 'UtilitiesApplication',
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
@@ -196,8 +208,9 @@ const schema = {
           </p>
           <p class="dk-actions">
             <a class="dk-button" href={download} rel="noopener">Download Deckle</a>
-            <a class="textlink" href="/deckle/whats-new/">What’s new in 0.12</a>
+            <a class="textlink" href="/deckle/whats-new/">What’s new in 0.16.2</a>
             <a class="textlink" href={repo} rel="noopener">Source on GitHub</a>
+            <a class="textlink" href="#inside">See the app</a>
           </p>
         </div>
 
@@ -208,6 +221,27 @@ const schema = {
     <div class="wrap dk-lead">
       <Composition plate={item.plate!} eager />
     </div>
+
+    <section id="inside" class="wrap dk-grid dk-section" aria-labelledby="inside-title">
+      <div>
+        <h2 id="inside-title" class="dk-h2">Inside Deckle</h2>
+        <p class="dk-side">Pick a book for tonight, put tomorrow’s paper in order and see what’s already on your reader.</p>
+      </div>
+      <div class="tour" role="radiogroup" aria-label="Deckle screenshots">
+        {screens.map(({ name, src, alt, caption, full }, i) => (
+          <>
+            <input type="radio" name="screen" id={`show-${name}`} checked={i === 0} />
+            <label for={`show-${name}`}>{name}</label>
+            <figure>
+              <a href={full}>
+                <Image src={src} widths={[640, 1000, 1600]} sizes="(max-width: 900px) 92vw, 60vw" format="webp" quality={76} alt={alt + ' Open full size.'} />
+              </a>
+              <figcaption>{caption} Shown with sample data.</figcaption>
+            </figure>
+          </>
+        ))}
+      </div>
+    </section>
 
     <!-- Act one: the fun part. -->
 
@@ -403,7 +437,7 @@ const schema = {
     </section>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: delivery, kind: 'window', alt: 'Deckle’s Daily tab, Delivery: the Kindle over USB and by email, a reMarkable Paper Pro reached over Wi-Fi, a Kobo found automatically, KOReader over Wi-Fi with its catalog and sync addresses, and the calibre connection with a reader that has connected. Shown with a fictional setup.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: delivery, kind: 'window', alt: 'Deckle’s Daily tab, Delivery: USB and email for a Kindle, a reMarkable, a folder for an iPad and other reader options. Sample data.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-readers">
@@ -489,8 +523,8 @@ const schema = {
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-kindle">
       <div>
-        <h2 id="dk-kindle" class="dk-h2">Your Kindle, managed from your desk</h2>
-        <p class="dk-side">Plug it in and see every book with its cover, progress and when you last opened it. Then do the things Amazon’s own tools won’t.</p>
+        <h2 id="dk-kindle" class="dk-h2">Your readers, managed from your desk</h2>
+        <p class="dk-side">Choose a Kindle, Kobo, PocketBook or reMarkable in Devices to browse its library and back up books. Here’s what you can do on a Kindle.</p>
       </div>
       <dl class="dk-features dk-features--tight">
         {onKindle.map((f) => (
@@ -507,7 +541,7 @@ const schema = {
     </div>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: kindleShelf, kind: 'window', alt: 'Deckle’s Kindle tab, Shelf: every book on a Kindle Paperwhite with its cover, progress and when it was last opened' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: kindleShelf, kind: 'window', alt: 'Deckle’s Devices tab, Shelf: every book on a Kindle Paperwhite with its cover, progress and when it was last opened' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-koreader">
@@ -807,6 +841,17 @@ deckle llm check</code></pre>
   }
   .dk-button:hover { background: var(--color-ink-2); }
 
+  .tour { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tour input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .tour label { text-align: center; font-size: clamp(.8125rem, 2vw, 1rem); font-weight: 600; cursor: pointer; padding: .75rem 0; border-radius: .6rem; }
+  .tour label:hover { background: var(--color-line); }
+  .tour input:checked + label { color: var(--color-ground); background: var(--color-ink); }
+  .tour input:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tour figure { display: none; margin: 1rem 0 0; grid-column: 1 / -1; order: 1; }
+  .tour input:checked + label + figure { display: block; }
+  .tour a { display: block; cursor: zoom-in; }
+  .tour img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+  .tour figcaption { color: var(--color-ink-2); font-size: .9375rem; margin-top: 1rem; }
   .dk-lead { padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 
   /* A feature card under its section: a cream sheet, set to one side like the
