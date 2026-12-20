@@ -288,12 +288,11 @@ export const work: Work[] = [
       { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/Nimbus' },
     ],
     icon: nimbusIcon,
-    // A real window against a throwaway rclone config: two local folders stand in
-    // for clouds and every file in the listing was made up for the shot.
+    // Nimbus Files preview with demo data.
     plate: {
       layout: 'feature',
       shots: [
-        { src: nimbusVolume, kind: 'screen', alt: 'Nimbus with a volume selected: capacity bars in the sidebar, a storage gauge, Open in Finder, Sync and Edit, and a Finder-style file list with system icons. Shown with made-up files.' },
+        { src: nimbusVolume, kind: 'screen', alt: 'Nimbus Files with five clouds in the sidebar, Personal at 64% capacity and a PDF selected in the file list. Demo data.' },
       ],
     },
   },
