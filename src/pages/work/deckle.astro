@@ -35,7 +35,8 @@ const schema = {
   intro="Deckle is a free, open-source desktop app for your e-ink reader. Every morning it sets a real newspaper on your own computer, from your town’s news and weather, your feeds and the articles you saved, and puts it on your Kindle, Kobo, PocketBook or reMarkable. It also finishes the books you own the way the store does, fits comics to each screen, and makes puzzle books to solve in ink. It runs on macOS and Windows, and prints the paper from a Linux container."
   problem="Books you load onto a Kindle yourself are second-class. They miss Enhanced Typesetting, lose their covers, and get no page numbers, X-Ray or Word Wise. Every fix exists somewhere as a calibre plugin or a forum recipe, each with its own install story, and they fight each other: the one that gives you X-Ray takes away your cover on a 2024 Kindle Scribe. Deckle is one tool that does all of it, and picks the trade-off for each Kindle instead of leaving it to you."
   features={[
-    { title: 'A morning paper', body: 'A front page that doubles as the cover, so the library tile is today’s paper; whole stories with grayscale photos; a horoscope Deckle writes itself. It builds at the hour you pick and waits on the reader.' },
+    { title: 'Books and Devices', body: 'Browse by cover, spot gaps in a series and queue books for delivery. Choose a connected Kindle, Kobo, PocketBook or reMarkable to inspect its library and back up books.' },
+    { title: 'A morning paper', body: 'A front page that doubles as the cover, so the library tile is today’s paper; stories with colour photos on a Colorsoft; a horoscope Deckle writes itself. It builds at the hour you pick and waits on the reader.' },
     { title: 'Not only a Kindle', body: 'A Kobo gets the paper as a KEPUB, a PocketBook as an EPUB, a reMarkable as a PDF laid out for its screen over its USB web interface, and a Boox or an iPad through an export folder. None of them need Kindle Previewer. Those paths are checked against simulated devices so far.' },
     { title: 'Enhanced Typesetting, and a cover that stays', body: 'Deckle drives Amazon’s free Kindle Previewer to produce the Enhanced Typesetting that store books get, and decides per Kindle whether a book can have both its cover and X-Ray. It never bundles Previewer; you install it once, free.' },
     { title: 'X-Ray and Word Wise', body: 'People and terms are found in the text, with optional descriptions written by an AI model you choose. Word Wise hints point at the Kindle’s own dictionary.' },
@@ -53,9 +54,9 @@ const schema = {
   ]}
   record={[
     ['License', 'GPL-3.0-or-later'],
-    ['Releases', '0.1.0 on 19 October 2026; 0.12.0 on 3 November 2026, for macOS, Windows and Linux'],
+    ['Releases', '0.1.0 on 19 October 2026; 0.16.2 on 20 December 2026, for macOS, Windows and Linux'],
     ['Verified on', 'A Kindle Scribe (2024) over MTP: cover, X-Ray, Word Wise and fixed-layout comics. Also a Kindle Paperwhite over USB mass storage. Other Kindles pending; Kobo, PocketBook and reMarkable simulated only.'],
-    ['Codebase', 'About 180,000 lines of Rust in 25 crates, with a React front end'],
+    ['Codebase', 'Rust with a React front end'],
     ['Credits', 'Built on research by jhowell (KFX Input and kfxlib), xxyzz (WordDumb), jloutsch, seapy and calibre’s Kindle driver'],
   ]}
   closing="Deckle is free and open source. Kindle books need Amazon’s free Kindle Previewer 4; the paper for other readers needs nothing else."
@@ -63,8 +64,8 @@ const schema = {
 >
   <Composition slot="lead" plate={item.plate!} eager />
   <div slot="figure" class="dk-figure">
-    <Shot shot={{ src: kindle, kind: 'window', alt: 'Deckle’s Kindle tab, Shelf: every book on a Kindle Paperwhite with its cover, progress and when it was last opened' }} width={1100} sizes="(max-width: 900px) 100vw, 60vw" />
-    <p class="dk-figure__caption">The Kindle tab: what is on the device, how far you are in each book, and what Deckle can build better.</p>
+    <Shot shot={{ src: kindle, kind: 'window', alt: 'Deckle’s Devices tab, Shelf: every book on a Kindle Paperwhite with its cover, progress and when it was last opened' }} width={1100} sizes="(max-width: 900px) 100vw, 60vw" />
+    <p class="dk-figure__caption">Devices shows reading progress, highlights and available upgrades on a Kindle Paperwhite.</p>
   </div>
 </CaseStudy>
 

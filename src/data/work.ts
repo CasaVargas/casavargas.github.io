@@ -181,6 +181,7 @@ export const work: Work[] = [
     builtWith: ['Tauri', 'Rust', 'React'],
     price: 'Free and open source (GPL-3.0)',
     links: [
+      { label: 'Visit DebridDownloader', url: '/DebridDownloader/' },
       { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/DebridDownloader' },
       { label: 'Download the latest release', url: 'https://github.com/CasaVargas/DebridDownloader/releases/latest' },
     ],
