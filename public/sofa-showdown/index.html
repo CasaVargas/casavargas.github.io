@@ -20,8 +20,10 @@
 <link rel="preload" href="a/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Visit counts, cookieless, on our own server, as on /nimbus/. -->
 <script defer data-domain="casavargas.app" src="https://analytics.jonvargas.net/js/script.tagged-events.js"></script>
-<!-- Coming soon page, self-contained like /nimbus/. There is no sign-up service: "tell me when" opens
-     an email to hello@casavargas.app, so nothing is stored here. Never say a sign-up was saved. -->
+<!-- Coming soon page, self-contained like /nimbus/. There is no sign-up service, so nothing is stored
+     here. While BETA (in the script below) is empty, the buttons open an email to hello@casavargas.app.
+     Put the app's TestFlight public link in BETA and the page offers the beta instead. TestFlight holds
+     the tester limit and says when it's full, so never write that a place is saved. -->
 <style>
 @font-face{font-family:"Bagel Fat One";font-weight:400;font-display:swap;src:url(a/bagel-fat-one.woff2) format("woff2")}
 @font-face{font-family:"Nunito";font-weight:500 900;font-display:swap;src:url(a/nunito.woff2) format("woff2")}
@@ -89,7 +91,7 @@ nav .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:16px;padd
 /* The seats */
 .seats{background:var(--orange);padding-block:clamp(60px,8vw,110px) 0;color:#fff}
 .seats .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center}
-.seats p a{color:inherit}.seats p{font-weight:800;margin-top:14px;font-size:18px}form{display:grid;gap:12px;margin-top:22px;max-width:430px}
+.seats p a:not(.btn){color:inherit}.seats p .btn{display:flex;width:max-content;margin-top:16px}.seats p{font-weight:800;margin-top:14px;font-size:18px}form{display:grid;gap:12px;margin-top:22px;max-width:430px}
 form input{height:56px;border-radius:28px;border:0;padding:0 24px;background:#fff;color:var(--plum);font-weight:800}form label{font-weight:900;margin:4px 0 -6px 8px}form .btn{margin-top:8px}
 .mine{position:relative;padding:150px 0 40px;max-width:560px;width:100%;margin:auto}
 .mine .pl.new img{animation:pop .6s}@keyframes pop{0%{transform:translateY(70%) scale(.3)}60%{transform:translateY(-16%) scale(1.1)}}
@@ -132,8 +134,8 @@ footer{margin-top:20px;background:var(--plum);color:var(--cream);padding:26px 0;
 <section class="games"><div class="wrap"><h2>Where to first?</h2><p>Quizzes, bluffs, doodles and wobbly towers. On game night, pick one and the sofa flies you there.</p><ul class="wall" id="wall"></ul></div></section>
 
 <section class="seats" id="seats"><div class="wrap">
-  <div><h2>Save me a seat</h2><p id="told" aria-live="polite">Tell us who’s sitting, then send us the email that opens. We’ll write back once, on the day Sofa Showdown lands.</p>
-  <form id="form" class="plausible-event-name=Sofa+Save+Me+a+Seat"><label for="name">Your name</label><input id="name" required maxlength="14" autocomplete="off" placeholder="Who’s sitting?"><button class="btn alt">Save Me a Seat</button></form></div>
+  <div><h2>Save me a seat</h2><p id="told" aria-live="polite">A public beta is on its way, and seats are limited. Tell us who’s sitting, then send us the email that opens, and we’ll write back with the way in.</p>
+  <form id="form" class="plausible-event-name=Sofa+Beta"><label for="name">Your name</label><input id="name" required maxlength="14" autocomplete="off" placeholder="Who’s sitting?"><button class="btn alt">Save Me a Seat</button></form></div>
   <div class="mine"><div class="bod" id="mine"></div></div>
  </div>
  <footer><div class="wrap"><img src="a/icon.webp" alt=""><span>© 2026 Casa Vargas LLC</span><a href="/stumper/">Also coming: Stumper</a><a class="end" href="/">More from CasaVargas</a></div></footer>
@@ -205,7 +207,11 @@ shakeNight|Shake-Up|Pop the cork and freeze on cue`.split('\n').map(r=>r.split('
 $('#wall').innerHTML=G.map(g=>`<li><img src="a/p-${g[0]}.jpg" alt="" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span></li>`).join('');
 
 const mine=$('#mine');let n=0;const names=[];const drawMine=()=>{mine.innerHTML=body;look(n?'cheer':'awake',mine);const o=[2,3,0,1,5,6,4,7];names.forEach((w,i)=>{const d=document.createElement('div');d.innerHTML=pl(o[i],i===names.length-1?'<span class="tag"></span>':'');const e=d.firstChild;const g=e.querySelector('.tag');if(g)g.textContent=w;mine.append(e)})};drawMine();
-$('#form').onsubmit=e=>{e.preventDefault();const w=$('#name').value.trim();if(!w)return;if(names.length>7)names.length=0;names.push(w);n=1;drawMine();$('#name').value='';location.href='mailto:hello@casavargas.app?subject='+encodeURIComponent('Save me a seat on the Sofa Showdown sofa')+'&body='+encodeURIComponent(`Please save a seat for ${w}, and write to me on the day Sofa Showdown comes out.`);$('#told').innerHTML=(names.length>7?'That’s a full sofa. Eight is the most it can carry. ':'')+'Press Send in your email app and the seat’s yours. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.'};
+const BETA=''; // The TestFlight public link, once Apple approves the build.
+if(BETA)$('#told').textContent='The public beta is open, and seats are limited. Tell us who’s sitting, then hop on in TestFlight, Apple’s free app for betas.';
+$('#form').onsubmit=e=>{e.preventDefault();const w=$('#name').value.trim();if(!w)return;if(names.length>7)names.length=0;names.push(w);n=1;drawMine();$('#name').value='';const full=names.length>7?'That’s a full sofa. Eight is the most it can carry. ':'';
+ if(BETA){$('#told').innerHTML=full+`Comfy? One more step before the real seats fill up. <a class="btn plausible-event-name=Sofa+Beta+Link" href="${BETA}">Join the Beta</a>`;$('#told a').focus({preventScroll:true});return}
+ location.href='mailto:hello@casavargas.app?subject='+encodeURIComponent('A seat in the Sofa Showdown beta')+'&body='+encodeURIComponent(`Please write to me when the Sofa Showdown beta opens. Sitting: ${w}.`);$('#told').innerHTML=full+'Press Send in your email app, and we’ll write back when the beta opens. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.'};
 }
 </script>
 </body>

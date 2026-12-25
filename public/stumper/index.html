@@ -20,8 +20,10 @@
 <link rel="preload" href="a/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Visit counts, cookieless, on our own server, as on /nimbus/. -->
 <script defer data-domain="casavargas.app" src="https://analytics.jonvargas.net/js/script.tagged-events.js"></script>
-<!-- Coming soon page, self-contained like /nimbus/. There is no sign-up service: "tell me when" opens
-     an email to hello@casavargas.app, so nothing is stored here. Never say a sign-up was saved. -->
+<!-- Coming soon page, self-contained like /nimbus/. There is no sign-up service, so nothing is stored
+     here. While BETA (in the script below) is empty, the buttons open an email to hello@casavargas.app.
+     Put the app's TestFlight public link in BETA and the page offers the beta instead. TestFlight holds
+     the tester limit and says when it's full, so never write that a place is saved. -->
 <style>
 @font-face{font-family:"Caprasimo";font-weight:400;font-display:swap;src:url(a/caprasimo.woff2) format("woff2")}
 @font-face{font-family:"Figtree";font-weight:400 800;font-display:swap;src:url(a/figtree.woff2) format("woff2")}
@@ -158,7 +160,7 @@ footer img{width:38px}footer a{color:inherit}footer a:last-child{margin-left:aut
     <div class="sign">
       <h1 aria-label="Stumper is coming soon"><span class="tiles" aria-hidden="true"><span>S</span><span>T</span><span>U</span><span>M</span><span>P</span><span>E</span><span>R</span></span><b aria-hidden="true">is coming soon</b></h1>
       <p>Eight kinds of puzzle and eight friends to solve them with, in one little harbor on your iPhone and iPad.</p>
-      <a class="btn" href="#join">Tell Me When</a>
+      <a class="btn" id="cta" href="#join">Get In Early</a>
     </div>
     <div class="crew" id="crew"></div>
   </div>
@@ -195,8 +197,8 @@ footer img{width:38px}footer a{color:inherit}footer a:last-child{margin-left:aut
 
 <section class="bed" id="join"><div class="wrap">
   <div class="join">
-    <div><h2>We’ll send the submarine</h2><p class="tell" id="tell" aria-live="polite">Drop us a line, and we’ll write back once, on the day Stumper comes out.</p>
-      <a class="btn mail plausible-event-name=Stumper+Tell+Me+When" id="mail" href="mailto:hello@casavargas.app?subject=Tell%20me%20when%20Stumper%20is%20out&amp;body=Please%20write%20to%20me%20on%20the%20day%20Stumper%20comes%20out.">Email Us</a></div>
+    <div><h2>We’ll send the submarine</h2><p class="tell" id="tell" aria-live="polite">A public beta is on its way, with a limited number of places. Drop us a line, and we’ll write back with the way in when it opens.</p>
+      <a class="btn mail plausible-event-name=Stumper+Beta" id="mail" href="mailto:hello@casavargas.app?subject=The%20Stumper%20beta&amp;body=Please%20write%20to%20me%20when%20the%20Stumper%20beta%20opens.">Email Us</a></div>
     <div class="pals"><img class="sub" id="sub" src="a/PrintSubmarine.webp" alt="A yellow felt submarine"><img class="star" src="a/PrintStarfish.webp" alt=""><img class="crab" src="a/PrintCrab.webp" alt="A cheerful red crab"></div>
   </div>
   <footer><img src="a/icon.webp" alt=""><span>© 2026 Casa Vargas LLC</span><a href="/sofa-showdown/">Also coming: Sofa Showdown</a><a href="/">More from CasaVargas</a></footer>
@@ -240,7 +242,9 @@ $('#hint').onclick=()=>{if(at>2)return say('No hints needed. It’s finished!');
 $('#again').onclick=()=>{at=1;draw(true);$('#chip').src='a/t-ladder.webp';say('First plank: change one letter of SLOW.')};
 draw(false);
 const dive=$('.dive');for(let i=0;i<14;i++){const b=document.createElement('i'),z=8+(i*37%22);b.className='bub';b.style.cssText=`left:${i*61%97}%;width:${z}px;height:${z}px;animation-duration:${11+i*5%9}s;animation-delay:-${i*3.1}s`;dive.append(b)}
-$('#mail').onclick=()=>{$('#sub').classList.remove('go');void $('#sub').offsetWidth;$('#sub').classList.add('go');$('#tell').innerHTML='Press Send in your email app and the submarine’s away. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.';setTimeout(()=>$('#sub').classList.remove('go'),3400)};
+const BETA=''; // The TestFlight public link, once Apple approves the build.
+if(BETA){$('#cta').textContent=$('#mail').textContent='Join the Beta';$('#mail').href=BETA;$('#tell').textContent='The public beta is open, with a limited number of places. It opens in TestFlight, Apple’s free app for betas, which will say if they’ve all gone.'}
+$('#mail').onclick=()=>{$('#sub').classList.remove('go');void $('#sub').offsetWidth;$('#sub').classList.add('go');if(!BETA)$('#tell').innerHTML='Press Send in your email app and the submarine’s away. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.';setTimeout(()=>$('#sub').classList.remove('go'),3400)};
 }
 </script>
 </body>

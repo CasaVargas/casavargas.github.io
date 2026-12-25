@@ -60,7 +60,9 @@ public/stumper/, public/sofa-showdown/
 
 `/stumper/` and `/sofa-showdown/` are announced in `comingSoon` in `work.ts`
 (homepage, index). There is no sign-up service: their buttons open an email to
-hello@casavargas.app, so never write that a sign-up was saved. No dates or
+hello@casavargas.app until each page's `BETA` constant holds the app's
+TestFlight public link, and then they offer the beta. TestFlight keeps the
+tester limit, so never write that a sign-up or a seat was saved. No dates or
 prices. The TV captures' join codes were replaced with the page's own address;
 do the same to any new capture. `/stumper/turn` is a link the Stumper app
 shares, so leave that path free. Neither repo may enable GitHub Pages, or it
