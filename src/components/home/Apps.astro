@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Composition from '../ui/Composition.astro';
-import { lead, work, type Work } from '../../data/work';
+import { comingSoon, lead, work, type Work } from '../../data/work';
 
 // Shipped products with publishable screenshots, minus the lead above.
 // The thin-imagery (compact) one goes last.
@@ -74,6 +74,19 @@ const external = (w: Work) => {
         </li>
       );
     })}
+    {comingSoon.map((w) => (
+      <li>
+        <h3 class="app__name">
+          <Image src={w.icon!} alt="" widths={[32, 64]} sizes="32px" format="webp" quality={82} class="app__icon" loading="lazy" />
+          <a href={`/${w.slug}/`}>{w.name}</a>
+        </h3>
+        <p class="app__what">{w.tagline}</p>
+        <p class="app__meta ui">{w.runsOn.join(', ')}. No date promised.</p>
+        <p class="app__links">
+          <a class="textlink" href={`/${w.slug}/`} aria-label={`See the ${w.name} page`}>See what’s coming</a>
+        </p>
+      </li>
+    ))}
   </ul>
 </section>
 

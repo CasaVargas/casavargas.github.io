@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofa Showdown: Coming Soon to Apple TV, iPad and iPhone</title>
+<meta name="description" content="The party game where everyone piles on and the sofa does the driving. Sofa Showdown is coming soon to Apple TV, iPad and iPhone.">
+<link rel="canonical" href="https://casavargas.app/sofa-showdown/">
+<meta name="theme-color" content="#2a0f4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CasaVargas">
+<meta property="og:title" content="Sofa Showdown: Coming Soon to Apple TV, iPad and iPhone">
+<meta property="og:description" content="The party game where everyone piles on and the sofa does the driving. Sofa Showdown is coming soon to Apple TV, iPad and iPhone.">
+<meta property="og:url" content="https://casavargas.app/sofa-showdown/">
+<meta property="og:image" content="https://casavargas.app/og/sofa-showdown.jpg">
+<meta property="og:image:alt" content="Sofa Showdown is coming soon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="a/icon.webp">
+<link rel="apple-touch-icon" href="a/icon.png">
+<link rel="preload" href="a/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Visit counts, cookieless, on our own server, as on /nimbus/. -->
+<script defer data-domain="casavargas.app" src="https://analytics.jonvargas.net/js/script.tagged-events.js"></script>
+<!-- Coming soon page, self-contained like /nimbus/. There is no sign-up service: "tell me when" opens
+     an email to hello@casavargas.app, so nothing is stored here. Never say a sign-up was saved. -->
+<style>
+@font-face{font-family:"Bagel Fat One";font-weight:400;font-display:swap;src:url(a/bagel-fat-one.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:500 900;font-display:swap;src:url(a/nunito.woff2) format("woff2")}
+:root{color-scheme:light;--plum:#2a0f4a;--sofa:#6a1fc4;--gold:#ffbf3c;--orange:#c8400f;--pine:#0c4543;--cream:#fff3da}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--plum);color:var(--cream);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bagel Fat One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,58px)}p{margin:0;text-wrap:pretty}ul{list-style:none;margin:0;padding:0}
+img{max-width:100%;display:block}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:27px;background:#fff;color:var(--plum);font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #0000004d;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0000004d}.btn.alt{background:var(--plum);color:#fff}
+
+/* The stage */
+.hero{position:relative;height:100svh;min-height:680px;max-height:1000px;overflow:hidden;isolation:isolate}
+.sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;opacity:0;transition:opacity .7s;z-index:-2}.sc.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#160629d9,#16062980 42%,#16062900 68%);opacity:0;transition:opacity .6s}.hero.away:after{opacity:1}
+nav{display:flex;align-items:center;gap:12px;padding:16px max(3vw,16px);position:relative;z-index:9}
+nav a:first-child{display:flex;align-items:center;gap:10px;font:24px/1 "Bagel Fat One",sans-serif;color:#fff;text-decoration:none;text-shadow:0 2px 8px #000a}nav a:first-child{white-space:nowrap}nav img{width:46px}
+nav .btn{white-space:nowrap;margin-left:auto;min-height:46px;font-size:16px;padding:0 20px}
+.say{position:absolute;z-index:6;left:max(7vw,18px);top:50%;transform:translateY(-54%);width:min(44vw,560px)}
+.say h1,.say h2{font-size:clamp(52px,7.4vw,108px);line-height:.92;color:#fff;text-shadow:0 5px 0 #00000059,0 10px 30px #0006}
+.say h1 small{display:block;font-size:.42em;color:var(--gold);line-height:1.15;margin-top:.22em}
+.say p{font-size:20px;font-weight:700;margin:18px 0 24px;max-width:25em;text-shadow:0 1px 8px #000c}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.sofa{position:absolute;z-index:4;width:min(50vw,74vh,700px);right:6vw;bottom:8%;transition:right .9s cubic-bezier(.5,0,.2,1),bottom .9s cubic-bezier(.5,0,.2,1),width .9s cubic-bezier(.5,0,.2,1)}
+.bod{position:relative;cursor:pointer;display:block;width:100%}
+.bod .s{position:relative;width:100%;z-index:1}
+.pl{position:absolute;width:21%;transform:translate(-50%,-100%)}.pl.bk{z-index:0}.pl.ft{z-index:2}.pl img{width:100%}
+.face{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.puff{position:absolute;z-index:3;left:-6%;top:70%;width:112%;opacity:0;transition:opacity .4s}
+.away .puff{opacity:1}.away .sofa{width:min(31vw,54vh,500px);right:34vw;bottom:10%}.away .bod{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-18px) rotate(1.4deg)}}.boing{animation:boing .5s!important}@keyframes boing{25%{transform:scale(1.07,.88)}55%{transform:scale(.95,1.07) translateY(-14px)}}
+.host{position:absolute;z-index:3;right:3vw;bottom:5%;height:min(62vh,40vw,560px);transform:translateX(130%);transition:transform .7s .25s cubic-bezier(.2,1.3,.4,1)}.away .host{transform:none}
+.blink{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.shag{height:30px;background:repeating-linear-gradient(100deg,var(--orange) 0 60px,var(--gold) 60px 120px)}
+
+.hero:not(.away) .sc{transform:scale(1.17);transform-origin:100% 72%}
+.away .say{width:27vw}.away .say h2{font-size:clamp(44px,5.6vw,84px)}
+/* The night */
+.night{background:var(--gold);color:var(--plum);padding-block:clamp(60px,8vw,110px)}
+.tvrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:center;margin-top:38px}
+.tv{position:relative;background:#7c3f1a;border-radius:34px;padding:22px 92px 22px 22px;box-shadow:inset 0 0 0 6px #5b2b10,0 16px 0 #5b2b10,0 34px 34px #7a4a0066}
+.tv:before,.tv:after{content:"";position:absolute;bottom:-56px;width:20px;height:48px;background:#5b2b10;left:16%;transform:skewX(14deg);z-index:0}.tv:after{left:auto;right:16%;transform:skewX(-14deg)}
+.scr{border-radius:26px/20px;overflow:hidden;box-shadow:0 0 0 7px #1d0d06;aspect-ratio:16/9;background:#111;position:relative}.scr img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .35s}.scr img.on{opacity:1}
+.dials{position:absolute;right:20px;top:34px;display:grid;gap:14px}.dials i{width:52px;height:52px;border-radius:50%;background:#f2dcae;box-shadow:inset 0 -5px 0 #c9a25e,0 3px 0 #3d1c09;position:relative;transition:transform .4s}.dials i:after{content:"";position:absolute;left:23px;top:5px;width:6px;height:20px;border-radius:3px;background:#5b2b10}.dials b{height:58px;border-radius:8px;background:repeating-linear-gradient(#3d1c09 0 5px,#8d5227 5px 11px)}
+.steps button{display:block;width:100%;text-align:left;padding:18px 20px;border-radius:24px;transition:background .2s}.steps h3{font-size:27px}.steps p{font-weight:700;margin-top:5px}.steps button:hover{background:#ffffff4d}.steps button[aria-pressed=true]{background:#fff}
+
+/* Wait for Go */
+.go{position:relative;background:#0c4543 url(a/b-GogoLaunch.webp) 50% 100%/cover;overflow:hidden}
+.go .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:end;min-height:690px;padding-top:70px}
+.go .txt{align-self:center;padding-bottom:60px;color:#22103a}.go .txt p{font-weight:800;margin:14px 0 24px;max-width:27em}
+.txt>div{background:#fff8e8;border-radius:32px;padding:28px 30px 34px;box-shadow:0 10px 0 #00000038}
+.board{display:flex;align-items:flex-end;justify-content:center;position:relative}.board>img{height:470px;margin-bottom:-14px}
+.pad{position:absolute;left:0;top:10px;width:224px;height:224px;border-radius:50%;background:var(--plum);color:#fff;font:36px/1.05 "Bagel Fat One",sans-serif;box-shadow:inset 0 -14px 0 #14052a,0 10px 0 #0005;z-index:2;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:14px}
+.pad:active{transform:translateY(8px)}.pad.now{background:#1fa34a;box-shadow:inset 0 -14px 0 #117030,0 10px 0 #0005;font-size:66px}.pad.fake{background:var(--orange);box-shadow:inset 0 -14px 0 #96290a,0 10px 0 #0005}
+
+/* The games */
+.games{background:var(--sofa);padding-block:clamp(60px,8vw,110px)}.games h2+p{margin-top:12px;max-width:36em;font-weight:700}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 18px;margin-top:36px}
+.wall li{transition:transform .2s}.wall li:hover{transform:translateY(-6px) rotate(-1.5deg)}.wall li:nth-child(even):hover{transform:translateY(-6px) rotate(1.5deg)}
+.wall img{border-radius:20px;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 7px 0 #3f0d80}.wall b{display:block;font-weight:900;font-size:18px;margin:13px 4px 0;line-height:1.2}.wall span{display:block;margin:3px 4px 0;font-size:15px;line-height:1.35;font-weight:700;color:#f0e2ff}
+
+/* The seats */
+.seats{background:var(--orange);padding-block:clamp(60px,8vw,110px) 0;color:#fff}
+.seats .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center}
+.seats p a{color:inherit}.seats p{font-weight:800;margin-top:14px;font-size:18px}form{display:grid;gap:12px;margin-top:22px;max-width:430px}
+form input{height:56px;border-radius:28px;border:0;padding:0 24px;background:#fff;color:var(--plum);font-weight:800}form label{font-weight:900;margin:4px 0 -6px 8px}form .btn{margin-top:8px}
+.mine{position:relative;padding:150px 0 40px;max-width:560px;width:100%;margin:auto}
+.mine .pl.new img{animation:pop .6s}@keyframes pop{0%{transform:translateY(70%) scale(.3)}60%{transform:translateY(-16%) scale(1.1)}}
+.tag{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);background:#fff;color:var(--plum);font-weight:900;font-size:16px;line-height:1.2;border-radius:14px;padding:5px 12px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;z-index:5}
+footer{margin-top:20px;background:var(--plum);color:var(--cream);padding:26px 0;font-weight:800;font-size:15px}.seats footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:flex-start}footer img{width:38px}footer a{color:inherit}footer .end{margin-left:auto}
+
+@media(max-width:860px){
+ .say{top:86px;transform:none;width:auto;right:18px;left:18px}.say p{font-size:18px;margin:12px 0 18px}.say h1,.say h2{font-size:clamp(46px,12.5vw,84px)}
+ .away .say{width:auto}.away .say h2{font-size:clamp(46px,12.5vw,84px)}.sofa{width:min(86vw,48vh);right:50%;transform:translateX(50%);bottom:5%}.away .sofa{width:min(56vw,34vh);right:66%;bottom:5%;transform:translateX(50%)}.host{height:min(40vh,62vw);right:0}
+ .hero:after{background:linear-gradient(#160629e0,#16062980 48%,#16062900 70%)}
+ .tvrow,.go .wrap,.seats .wrap{grid-template-columns:minmax(0,1fr)}.go .wrap{padding-top:50px}.go .txt{padding-bottom:0}.board>img{height:360px}.board{min-height:400px;justify-content:flex-end}.pad{width:180px;height:180px;font-size:29px}
+ .tv{margin-bottom:46px}.wall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(max-width:560px){nav a:first-child{font-size:20px;gap:8px}nav img{width:40px}nav .btn{padding:0 15px;font-size:15px}.tv{padding:14px 14px 62px;border-radius:26px}.dials{top:auto;bottom:12px;right:20px;left:20px;display:flex;align-items:center}.dials i{width:38px;height:38px}.dials i:after{left:16px;height:15px}.dials b{flex:1;height:30px}.board>img{height:300px}.board{min-height:350px}.pad{width:156px;height:156px;font-size:25px}.pad.now{font-size:52px}footer .end{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img class="sc on" id="s0" src="a/b-ChesterStudio.webp" alt=""><img class="sc" id="s1" alt="">
+  <nav aria-label="Main"><a href="#top"><img src="a/icon.webp" alt="">Sofa Showdown</a><a class="btn alt" href="#seats">Save Me a Seat</a></nav>
+  <div class="say" id="say" aria-live="polite"></div>
+  <div class="sofa"><button class="bod" id="buddy" aria-label="Poke the sofa"></button></div>
+  <img class="host" id="host" alt="" src="a/h-Sherpa.webp">
+</header>
+
+<main>
+<div class="shag"></div>
+<section class="night"><div class="wrap">
+  <h2>Your TV is the stage. Your phone is the buzzer.</h2>
+  <div class="tvrow"><div class="tv"><div class="scr" id="scr"></div><div class="dials" aria-hidden="true"><i id="d1"></i><i id="d2"></i><b></b></div></div>
+  <div class="steps" id="steps"></div></div>
+</div></section>
+
+<section class="go"><div class="wrap">
+  <div class="txt"><div><h2>Wait for it</h2><p id="gomsg" aria-live="polite">Gogo runs Quick Lift, where the first tap after “Go!” wins. Gogo also shouts things that only sound like “Go!”</p><button class="btn alt" id="start">Ready, Gogo</button></div></div>
+  <div class="board"><button class="pad" id="pad">Press Ready first</button><img src="a/h-Gogo.webp" alt="Gogo, a gosling in a flight jacket"></div>
+</div></section>
+
+<section class="games"><div class="wrap"><h2>Where to first?</h2><p>Quizzes, bluffs, doodles and wobbly towers. On game night, pick one and the sofa flies you there.</p><ul class="wall" id="wall"></ul></div></section>
+
+<section class="seats" id="seats"><div class="wrap">
+  <div><h2>Save me a seat</h2><p id="told" aria-live="polite">Tell us who’s sitting, then send us the email that opens. We’ll write back once, on the day Sofa Showdown lands.</p>
+  <form id="form" class="plausible-event-name=Sofa+Save+Me+a+Seat"><label for="name">Your name</label><input id="name" required maxlength="14" autocomplete="off" placeholder="Who’s sitting?"><button class="btn alt">Save Me a Seat</button></form></div>
+  <div class="mine"><div class="bod" id="mine"></div></div>
+ </div>
+ <footer><div class="wrap"><img src="a/icon.webp" alt=""><span>© 2026 Casa Vargas LLC</span><a href="/stumper/">Also coming: Stumper</a><a class="end" href="/">More from CasaVargas</a></div></footer>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+// Sofa Buddy's faces, as the app's mockups draw them over the plain sofa (900 × 662).
+const eye=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="blink"><ellipse rx="37" ry="45" fill="#130d17"/><ellipse cy="14" rx="28" ry="26" fill="#3a2350" opacity=".8"/><ellipse cx="10" cy="-17" rx="13" ry="15" fill="#fff"/><circle cx="-13" cy="13" r="6" fill="#fff" opacity=".9"/></g></g>`,
+arc=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-42 24Q-38-22 0-22T42 24" fill="none" stroke="#130d17" stroke-width="27" stroke-linecap="round"/><path d="M-22-14Q-10-24 4-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>`,
+ck='<ellipse cx="-160" cy="42" rx="38" ry="23" fill="#c65cf5"/><ellipse cx="160" cy="46" rx="38" ry="23" fill="#c65cf5"/>',
+big='<path d="M-66 24Q0 42 66 24Q72 118 0 118T-66 24z" fill="#170a16" stroke="#6d0fa3" stroke-width="5" stroke-linejoin="round"/><path d="M-46 92Q-34 58 0 58T46 92Q28 118 0 118T-46 92z" fill="#f7616b"/>',
+sq=(x,d)=>`<path d="M${x-d*30}-32L${x+d*26}-2L${x-d*30} 28" fill="none" stroke="#130d17" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`,
+F={happy:arc(-120,2)+arc(120,2)+big+ck,awake:eye(-116,-2)+eye(116,-2)+'<path d="M-46 44Q0 88 46 44" fill="none" stroke="#170a16" stroke-width="13" stroke-linecap="round"/>'+ck,wow:eye(-116,-8,1.22)+eye(116,-8,1.22)+'<ellipse cy="82" rx="33" ry="40" fill="#170a16"/><ellipse cy="101" rx="21" ry="17" fill="#f7616b"/>'+ck,cheer:sq(-116,1)+sq(116,-1)+big+ck};
+const face=n=>`<g transform="translate(464 178) rotate(-8.5)">${F[n]}</g>`;
+const seat=[['ft',14,40],['ft',88,31],['ft',37,66],['ft',73,62],['bk',22,21],['bk',38,13],['bk',54,9],['bk',70,9]],P=['biscuit','skip','pipette','scout','peep','velvet','dewey','clack'];
+const pl=(i,x='')=>`<span class="pl ${seat[i][0]} ${x?'new':''}" style="left:${seat[i][1]}%;top:${seat[i][2]}%">${x}<img src="a/${P[i]}-${i%3===1&&!x?'think':'win'}.webp" alt=""></span>`;
+const body=`<img class="s" src="a/sofa-plain.webp" alt=""><svg class="face" viewBox="0 0 900 662" aria-hidden="true"></svg>`;
+const buddy=$('#buddy');buddy.innerHTML=P.map((_,i)=>pl(i)).join('')+body+`<svg class="puff" viewBox="0 0 560 170" aria-hidden="true"><path fill="#b9a6e6" d="M40 150a46 46 0 0 1 22-84 62 62 0 0 1 104-22 74 74 0 0 1 124-6 72 72 0 0 1 122 10 58 58 0 0 1 88 28 40 40 0 0 1 18 74z"/><path fill="#fff" d="M46 134a40 40 0 0 1 24-66 58 58 0 0 1 98-18 72 72 0 0 1 120-6 70 70 0 0 1 118 12 54 54 0 0 1 84 28 32 32 0 0 1 18 50q-60 14-110 2-60 16-130 0-60 14-116 0-60 12-106-2z"/></svg>`;
+const look=(n,r=buddy)=>r.querySelector('.face').innerHTML=face(n);look('happy');
+let rest='happy',t;const poke=['wow','cheer','awake'];let pk=0;
+buddy.onclick=()=>{look(poke[pk++%3]);buddy.classList.remove('boing');void buddy.offsetWidth;buddy.classList.add('boing');clearTimeout(t);setTimeout(()=>buddy.classList.remove('boing'),520);t=setTimeout(()=>look(rest),1300)};
+
+const STOPS=[['Steady','Balance a tower on your head and keep it up there. Sherpa will be shaking things.','SherpaPeak','Sherpa','Sherpa the yak'],['Gone Missing','Study the scene. Something’s about to disappear, and Rummage isn’t saying what.','RummagePier','Rummage','Rummage the raccoon'],['Quick Answer','Vote, bet and team up, with Zip keeping the pace.','ZipTrack','Zip','Zip in a racing suit'],['The Mole','Somebody on this sofa is planting wrong answers. Digby would like a word.','SpyBunker','Digby','Digby the mole'],['Pin Drop','Find the place on the map. Closest pin wins, says Tilly.','TillyAtlas','Tilly','Tilly the puffin'],['Near Enough','How many did you see? Nova only needs you to be close.','NovaDome','Nova','Nova the rabbit']];
+const HOME=`<h1>Sofa Showdown<small>is coming soon</small></h1><p>The party game where everyone piles on and the sofa does the driving. For Apple TV, iPad and iPhone.</p><div class="acts"><button class="btn" id="off">Take Off</button></div>`;
+let at=-1,cur=0;const hero=$('.hero'),say=$('#say');
+const scene=f=>{cur^=1;const a=$('#s'+cur),b=$('#s'+(cur^1));a.onload=()=>{a.classList.add('on');b.classList.remove('on')};a.src=`a/b-${f}.webp`};
+const fly=n=>{at=n;if(n<0){hero.classList.remove('away');scene('ChesterStudio');say.innerHTML=HOME;rest='happy'}
+ else{const s=STOPS[n%STOPS.length];hero.classList.add('away');scene(s[2]);$('#host').src=`a/h-${s[3]}.webp`;$('#host').alt=s[4];rest=['cheer','awake','wow'][n%3];
+  say.innerHTML=`<h2>${s[0]}</h2><p>${s[1]}</p><div class="acts"><button class="btn" id="off">Fly On</button><button class="btn alt" id="home">Back Home</button></div>`}
+ look(rest)};
+say.innerHTML=HOME;say.onclick=e=>{if(e.target.id==='off'){fly((at+1)%STOPS.length);$('#off').focus({preventScroll:true})}if(e.target.id==='home'){fly(-1);$('#off').focus({preventScroll:true})}};
+
+const T=[['Pile on','Scan the code on the TV and you’re in, right in your phone’s browser. Guests don’t need the app, and they never pay.','home-six','The Sofa Showdown home screen on Apple TV, with six players on the sofa and a code to scan'],['Pick a stop','Flip through the games and watch each one go by. Land on whichever makes the room loudest.','flight-prime-time','The sofa flying into the Prime Time studio'],['Vote on where next','The winner gets bragging rights. Everybody gets a vote.','votes','Three games to vote on after a round'],['Crown somebody','One name goes up at the end of the night. Rematches are encouraged.','goodnight','The goodnight screen: Comet wins the night']];
+$('#scr').innerHTML=T.map((x,i)=>`<img src="a/tv-${x[2]}.jpg" alt="${x[3]}" class="${i?'':'on'}" ${i?'aria-hidden="true"':''}>`).join('');
+$('#steps').innerHTML=T.map((x,i)=>`<button aria-pressed="${!i}"><h3>${x[0]}</h3><p>${x[1]}</p></button>`).join('');
+[...$('#steps').children].forEach((b,i)=>b.onclick=()=>{[...$('#steps').children].forEach((c,j)=>c.setAttribute('aria-pressed',i===j));[...$('#scr').children].forEach((c,j)=>{c.classList.toggle('on',i===j);c.toggleAttribute('aria-hidden',i!==j)});$('#d1').style.transform=`rotate(${i*70}deg)`;$('#d2').style.transform=`rotate(${-i*50}deg)`});
+
+const pad=$('#pad'),msg=$('#gomsg'),FAKE=['Goat!','Gold!','Gone!','Goose!','Goal!','Gopher!'];let st='idle',tm,t0,best;
+const show=(w,c='')=>{pad.textContent=w;pad.className='pad '+c};
+const end=m=>{clearTimeout(tm);st='idle';msg.textContent=m;$('#start').textContent='Go Again'};
+const begin=()=>{clearTimeout(tm);st='wait';msg.textContent='Finger over the big button. Don’t tap yet.';show('Wait…');let n=1+Math.floor(Math.random()*3);const bag=[...FAKE].sort(()=>Math.random()-.5);
+ const next=()=>{if(n-->0){st='fake';show(bag.pop(),'fake');tm=setTimeout(()=>{st='wait';show('Wait…');tm=setTimeout(next,700+Math.random()*1300)},800)}else{st='go';show('Go!','now');t0=performance.now();tm=setTimeout(()=>{show('Zzz');end('Gogo said it and everything. Were you looking at the lamp?')},3000)}};tm=setTimeout(next,1200+Math.random()*1300);pad.focus({preventScroll:true})};
+$('#start').onclick=begin;
+const tap=()=>{if(st==='idle')return;if(st==='go'){const s=(performance.now()-t0)/1000,b=best===undefined||s<best;if(b)best=s;show(s.toFixed(2)+' s','now');pad.style.fontSize='44px';end(`${s.toFixed(2)} seconds. ${s<.3?'Gogo wants you on the team.':s<.5?'Quick! Somebody on the sofa will still try to beat it.':'You’re saving your energy for the snacks.'}${b?'':` Your best is ${best.toFixed(2)}.`}`);setTimeout(()=>pad.style.fontSize='',0)}else{const f=st==='fake';show('Oops!','fake');end(f?'Got you! That only sounded like “Go!”':'Too soon. You’ll need more patience than that for a coming soon page.')}};
+pad.onpointerdown=tap;pad.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();tap()}};
+
+const G=`primeTime|Prime Time|Race your friends to the right answer
+fakeClue|Fake Clue|Write a lie good enough to fool the room
+heaveNight|Heave|Pull on the beat, or go in the lake
+doodleDash|Doodle Dash|Draw it badly and guess it quickly
+theMole|The Mole|Catch whoever’s planting wrong answers
+splitSofa|Split the Sofa|Be the only one on your side
+steadyNight|Steady|Balance a tower through five challenges
+crookedTable|Crooked Table|Tilt together and find the saboteur
+buzzNight|Count the Buzzes|Count the bees and dodge the decoys
+beforeItPops|Before It Pops|Ride the balloon, and jump in time
+pinDrop|Pin Drop|The closest pin on the map wins
+whoWould|Who’d Do That?|Nominate a friend in secret
+freezeNight|Freeze|Dance, then don’t
+monster|Mix-Up Monster|Draw a part and meet the whole
+snapHunt|Snap Hunt|Find it, snap it, argue about it
+poseNight|Pull a Face|Strike a silly pose for the camera
+warmer|Warmer|The closer you guess, the hotter it gets
+tiltMaze|Tilt Maze|Roll a marble with your phone
+noiseNight|Name That Noise|Make a secret sound
+shakeNight|Shake-Up|Pop the cork and freeze on cue`.split('\n').map(r=>r.split('|'));
+$('#wall').innerHTML=G.map(g=>`<li><img src="a/p-${g[0]}.jpg" alt="" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span></li>`).join('');
+
+const mine=$('#mine');let n=0;const names=[];const drawMine=()=>{mine.innerHTML=body;look(n?'cheer':'awake',mine);const o=[2,3,0,1,5,6,4,7];names.forEach((w,i)=>{const d=document.createElement('div');d.innerHTML=pl(o[i],i===names.length-1?'<span class="tag"></span>':'');const e=d.firstChild;const g=e.querySelector('.tag');if(g)g.textContent=w;mine.append(e)})};drawMine();
+$('#form').onsubmit=e=>{e.preventDefault();const w=$('#name').value.trim();if(!w)return;if(names.length>7)names.length=0;names.push(w);n=1;drawMine();$('#name').value='';location.href='mailto:hello@casavargas.app?subject='+encodeURIComponent('Save me a seat on the Sofa Showdown sofa')+'&body='+encodeURIComponent(`Please save a seat for ${w}, and write to me on the day Sofa Showdown comes out.`);$('#told').innerHTML=(names.length>7?'That’s a full sofa. Eight is the most it can carry. ':'')+'Press Send in your email app and the seat’s yours. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.'};
+}
+</script>
+</body>
+</html>

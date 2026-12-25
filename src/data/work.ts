@@ -7,6 +7,8 @@ import debridIcon from '../assets/icons/debrid.png';
 import deckleIcon from '../assets/icons/deckle.png';
 import nimbusIcon from '../assets/icons/nimbus.png';
 import unanchoredIcon from '../assets/icons/unanchored.png';
+import stumperIcon from '../assets/icons/stumper.png';
+import sofaIcon from '../assets/icons/sofa-showdown.png';
 
 import beltrTv from '../assets/beltr/tv-scoring.jpg';
 import beltrJoin from '../assets/beltr/phone-join-bezel.webp';
@@ -312,6 +314,33 @@ export const lead = {
   source: { label: 'Source on GitHub', url: 'https://github.com/CasaVargas/Nimbus' },
   page: { label: 'More about Nimbus', url: '/nimbus/' },
 };
+
+/**
+ * Announced, with a coming soon page in public/<slug>/ and no case study yet.
+ * No dates or prices. Once one ships, give it a full entry in `work` instead.
+ */
+export const comingSoon: Pick<Work, 'slug' | 'name' | 'what' | 'tagline' | 'runsOn' | 'builtWith' | 'icon'>[] = [
+  {
+    slug: 'stumper',
+    name: 'Stumper',
+    what: 'Eight kinds of puzzle in one little harbor',
+    tagline:
+      'Stumper makes crosswords, sudoku, word searches and five more kinds of puzzle, each with a character who lives there.',
+    runsOn: ['iPhone', 'iPad'],
+    builtWith: ['SwiftUI', 'Rust'],
+    icon: stumperIcon,
+  },
+  {
+    slug: 'sofa-showdown',
+    name: 'Sofa Showdown',
+    what: 'Party games on the TV, with phones as buzzers',
+    tagline:
+      'Sofa Showdown puts party games on the big screen, and everyone on the sofa joins from their phone’s browser.',
+    runsOn: ['Apple TV', 'iPad', 'iPhone'],
+    builtWith: ['SwiftUI'],
+    icon: sofaIcon,
+  },
+];
 
 /** One entry per case study (companions excluded), in site order. */
 export const caseStudies = work.filter((w) => !w.parent);

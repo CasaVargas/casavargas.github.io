@@ -140,6 +140,16 @@ Nimbus is an open-source Mac app for cloud storage. Each remote from S3, Google 
 
 Why it exists: rclone is the most capable cloud-storage engine there is, but using it means a terminal and a config file. The usual alternative is one vendor app per cloud, each with its own sync folder and its own idea of how a Mac should behave. Nimbus keeps rclone's reach and its open config format, and drops the command line.
 
+### Stumper
+Page: https://casavargas.app/stumper/
+
+Stumper is a puzzle app for iPhone and iPad, set in a small harbor. It makes eight kinds of puzzle: crosswords, word searches, sudoku, cryptograms, word ladders, nonograms, mazes and Fragments, a picture puzzle solved from clues. Coming soon; no date announced. No ads, no subscription and no account.
+
+### Sofa Showdown
+Page: https://casavargas.app/sofa-showdown/
+
+Sofa Showdown is a party game app for Apple TV, iPad and iPhone. The games play on the big screen, and guests join from their phone's browser by scanning a code, without the app. Coming soon; no date announced.
+
 ## Notes (blog)
 
 - The long road to OneScribe 2.0: https://casavargas.app/blog/the-long-road-to-onescribe-2/

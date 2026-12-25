@@ -19,8 +19,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // /nimbus/ is a static page in public/, which the sitemap cannot see.
-      customPages: ['https://casavargas.app/nimbus/'],
+      // Static pages in public/, which the sitemap cannot see.
+      customPages: ['nimbus', 'stumper', 'sofa-showdown'].map((p) => `https://casavargas.app/${p}/`),
       // Keep redirect stubs and the 404 out of the sitemap.
       filter: (page) => !['/streamline/', '/work/streamline/', '/onescribe/', '/debrid-downloader/', '/work/apppulse/', '/404/'].includes(new URL(page).pathname),
     }),
