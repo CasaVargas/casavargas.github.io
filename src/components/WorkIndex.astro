@@ -1,5 +1,5 @@
 ---
-import { work, groups } from '../data/work';
+import { comingSoon, work, groups } from '../data/work';
 
 interface Props {
   /** Heading level for the section title: h2 on the homepage, h1 on /work/. */
@@ -14,7 +14,14 @@ const {
   intro = 'Everything CasaVargas has shipped or is building, companion apps included.',
 } = Astro.props;
 
-const rows = groups.map((g) => ({ ...g, items: work.filter((w) => w.group === g.id) }));
+const rows = groups.map((g) => ({
+  ...g,
+  items: [
+    ...work.filter((w) => w.group === g.id).map((w) => ({ ...w, href: `/work/${w.slug}/` })),
+    // Coming soon pages sit at the top level; they have no case study yet.
+    ...(g.id === 'workshop' ? comingSoon.map((w) => ({ ...w, href: `/${w.slug}/` })) : []),
+  ],
+}));
 ---
 
 <section id="index" class="index" aria-labelledby="index-title">
@@ -42,7 +49,7 @@ const rows = groups.map((g) => ({ ...g, items: work.filter((w) => w.group === g.
           {g.items.map((w) => (
             <tr class="index__row">
               <th scope="row" class="index__name">
-                <a href={`/work/${w.slug}/`}>{w.name}</a>
+                <a href={w.href}>{w.name}</a>
               </th>
               <td class="index__what">{w.what}</td>
               <td class="index__meta ui">{w.runsOn.join(', ')}</td>

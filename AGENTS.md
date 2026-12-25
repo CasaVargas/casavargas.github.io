@@ -53,7 +53,18 @@ src/
 public/og/                  Open Graph cards (generated), llms.txt, favicons
 public/nimbus/              the Nimbus product page: a standalone static page copied
                             from the Nimbus repo's site/ folder (PLAN.md §8). Not Astro.
+public/stumper/, public/sofa-showdown/
+                            coming soon pages: standalone static pages with their own
+                            look, fonts (OFL, self-hosted) and art. Not Astro.
 ```
+
+`/stumper/` and `/sofa-showdown/` are announced in `comingSoon` in `work.ts`
+(homepage, index). There is no sign-up service: their buttons open an email to
+hello@casavargas.app, so never write that a sign-up was saved. No dates or
+prices. The TV captures' join codes were replaced with the page's own address;
+do the same to any new capture. `/stumper/turn` is a link the Stumper app
+shares, so leave that path free. Neither repo may enable GitHub Pages, or it
+could claim the path. When either app ships, follow "Adding a product".
 
 Redirects for the old app URLs (`/streamline`, `/onescribe`,
 `/debrid-downloader` → `/work/…/`) live in `astro.config.mjs`. Streamline was
