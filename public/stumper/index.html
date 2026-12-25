@@ -242,7 +242,7 @@ $('#hint').onclick=()=>{if(at>2)return say('No hints needed. It’s finished!');
 $('#again').onclick=()=>{at=1;draw(true);$('#chip').src='a/t-ladder.webp';say('First plank: change one letter of SLOW.')};
 draw(false);
 const dive=$('.dive');for(let i=0;i<14;i++){const b=document.createElement('i'),z=8+(i*37%22);b.className='bub';b.style.cssText=`left:${i*61%97}%;width:${z}px;height:${z}px;animation-duration:${11+i*5%9}s;animation-delay:-${i*3.1}s`;dive.append(b)}
-const BETA=''; // The TestFlight public link, once Apple approves the build.
+const BETA='https://testflight.apple.com/join/B7kUvY1r'; // The TestFlight public link.
 if(BETA){$('#cta').textContent=$('#mail').textContent='Join the Beta';$('#mail').href=BETA;$('#tell').textContent='The public beta is open, with a limited number of places. It opens in TestFlight, Apple’s free app for betas, which will say if they’ve all gone.'}
 $('#mail').onclick=()=>{$('#sub').classList.remove('go');void $('#sub').offsetWidth;$('#sub').classList.add('go');if(!BETA)$('#tell').innerHTML='Press Send in your email app and the submarine’s away. If nothing opened, write to <a href="mailto:hello@casavargas.app">hello@casavargas.app</a>.';setTimeout(()=>$('#sub').classList.remove('go'),3400)};
 }

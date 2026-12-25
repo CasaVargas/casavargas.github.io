@@ -21,7 +21,7 @@ Expanded, one-paragraph-per-product version of this file: https://casavargas.app
 
 - [Cathode TV](https://casavargas.app/work/cathode-tv/): A native IPTV player for your own M3U or Xtream playlists and XMLTV guides, on iPhone, iPad, Mac, Apple TV and Vision Pro. Due in 2026. Product site: https://cathodetv.app
 - [Nimbus](https://casavargas.app/nimbus/): An open-source native Mac app that turns S3, Google Drive, OneDrive, SFTP and fifty more storage services into volumes you browse, show in Finder and sync, driven by rclone. GPL-3.0. Case study: https://casavargas.app/work/nimbus/
-- [Stumper](https://casavargas.app/stumper/): Crosswords, sudoku, word searches, word ladders, cryptograms, nonograms, mazes and picture puzzles, set in a small harbor. iPhone and iPad. Coming soon, no date announced.
+- [Stumper](https://casavargas.app/stumper/): Crosswords, sudoku, word searches, word ladders, cryptograms, nonograms, mazes and picture puzzles, set in a small harbor. iPhone and iPad. In public beta on TestFlight with limited places; no release date announced.
 - [Sofa Showdown](https://casavargas.app/sofa-showdown/): Party games for Apple TV, iPad and iPhone; guests join from their phone's browser. Coming soon, no date announced.
 
 ## Notes

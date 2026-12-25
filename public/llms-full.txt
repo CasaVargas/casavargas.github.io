@@ -143,7 +143,7 @@ Why it exists: rclone is the most capable cloud-storage engine there is, but usi
 ### Stumper
 Page: https://casavargas.app/stumper/
 
-Stumper is a puzzle app for iPhone and iPad, set in a small harbor. It makes eight kinds of puzzle: crosswords, word searches, sudoku, cryptograms, word ladders, nonograms, mazes and Fragments, a picture puzzle solved from clues. Coming soon; no date announced. No ads, no subscription and no account.
+Stumper is a puzzle app for iPhone and iPad, set in a small harbor. It makes eight kinds of puzzle: crosswords, word searches, sudoku, cryptograms, word ladders, nonograms, mazes and Fragments, a picture puzzle solved from clues. In public beta on TestFlight with limited places; no release date announced. No ads, no subscription and no account.
 
 ### Sofa Showdown
 Page: https://casavargas.app/sofa-showdown/
