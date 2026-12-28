@@ -15,7 +15,7 @@ import settingsOnline from '../assets/deckle/app/settings-online.jpg';
 import delivery from '../assets/deckle/app/daily-delivery.jpg';
 import library from '../assets/deckle/app/books-library.jpg';
 import sections from '../assets/deckle/app/daily-sections.jpg';
-import comic from '../assets/deckle/books-comic.png';
+import night from '../assets/deckle/app/books-dark.jpg';
 import koreader from '../assets/deckle/koreader.png';
 import welcome from '../assets/deckle/welcome.png';
 import weather from '../assets/deckle/paper/weather.jpg';
@@ -46,7 +46,7 @@ import cardKitchen from '../assets/deckle/cards/18-the-kitchen-book.png';
 // on your own Mac), then the paper, then the housekeeping (books, the Devices
 // tab, KOReader, calibre, the Kitchen Book, privacy). Every claim comes from the
 // Deckle README, docs/daily.md, docs/puzzle-books.md, docs/devices.md and
-// CHANGELOG.md at 0.16.2 (2026-12-20). The feature cards are the ones in the
+// CHANGELOG.md at 0.20.0 (2026-12-28). The feature cards are the ones in the
 // marketing repo (deckle/feature-cards); their device drawings are code, their
 // book titles invented, and cards 9 to 11 carry public domain art credited in
 // small type. The paper imagery is a demo edition built by Deckle's own code,
@@ -61,13 +61,13 @@ const download = `${repo}/releases/latest`;
 const docs = (path: string) => `${repo}/blob/main/${path}`;
 
 const screens = await Promise.all([
-  { name: 'Books', src: library, alt: 'A shelf of illustrated covers and three novels queued for a Kindle Paperwhite.', caption: 'Browse by cover and line up books to send together.' },
-  { name: 'Daily', src: daily, alt: 'Tomorrow’s front page, the next press time and this week’s reading.', caption: 'Check tomorrow’s headlines and change when the paper goes to press.' },
+  { name: 'Books', src: library, alt: 'Twelve novels in the cover grid with a collapsed delivery queue.', caption: 'Browse by cover and line up books to send together.' },
+  { name: 'Daily', src: daily, alt: 'The Linden Falls front page with a library reopening as the lead story.', caption: 'Check tomorrow’s headlines and change when the paper goes to press.' },
   { name: 'Sections', src: sections, alt: 'The order of the weather, local news, reading and puzzles in the paper.', caption: 'Choose what goes into the paper and drag sections into reading order.' },
-  { name: 'Devices', src: kindleShelf, alt: 'A Kindle Paperwhite with four books in progress, highlights and available upgrades.', caption: 'See where you left off and which books you can upgrade.' },
+  { name: 'Devices', src: kindleShelf, alt: 'A simulated Paperwhite with four books in progress and a shelf of twelve novels.', caption: 'See where you left off and which books you can upgrade.' },
 ].map(async screen => ({
   ...screen,
-  full: (await getImage({ src: screen.src, width: 1600, format: 'webp', quality: 76 })).src,
+  full: (await getImage({ src: screen.src, width: 1310, format: 'webp', quality: 76 })).src,
 })));
 
 const facts: [string, string][] = [
@@ -75,7 +75,7 @@ const facts: [string, string][] = [
   ['Runs on', 'macOS 14 or later (Apple silicon and Intel), Windows 11, and Linux as a container that prints the paper and serves the app to a browser'],
   ['Readers', 'Kindle, Kindle Scribe, Kobo, PocketBook, reMarkable, anything running KOReader, and any folder for a Boox or an iPad'],
   ['Needs', 'Kindle Previewer 4, free from Amazon, for Kindle books only. Ollama, free, for the AI on your own computer'],
-  ['Status', 'Version 0.16.2. Verified on a Kindle Scribe (2024) and a Kindle Paperwhite; Kobo, PocketBook and reMarkable are checked against simulated devices so far.'],
+  ['Status', 'Version 0.20.0. Verified on a Kindle Scribe (2024) and a Kindle Paperwhite; Kobo, PocketBook and reMarkable are checked against simulated devices so far.'],
 ];
 
 const themes = [
@@ -103,7 +103,7 @@ const paper = [
   { title: 'An editor, if you want one', body: 'Off by default. Turned on, the AI from Settings, AI folds the same story from several feeds into one, writes short section briefs and scores interest stories. Its text is labelled; the stories are never rewritten.' },
 ];
 
-// The per-reader matrix, from the README's "What each reader gets" (0.16.2).
+// The per-reader matrix, from the README's "What each reader gets" (0.20.0).
 const readers = ['Kindle, USB', 'Kindle, email', 'Kindle Scribe', 'Kobo', 'PocketBook', 'reMarkable', 'KOReader, Wi-Fi', 'A folder'];
 const matrix: [string, string[]][] = [
   ['The paper', ['KFX', 'EPUB, Amazon sets it', 'KFX or a PDF to write on', 'KEPUB', 'EPUB', 'PDF, colour on a Paper Pro', 'EPUB or KEPUB', 'EPUB, KEPUB, PDF or bundle']],
@@ -168,7 +168,7 @@ const schema = {
   url: 'https://casavargas.app/deckle/',
   downloadUrl: download,
   codeRepository: repo,
-  softwareVersion: '0.16.2',
+  softwareVersion: '0.20.0',
   operatingSystem: 'macOS, Windows, Linux',
   applicationCategory: 'UtilitiesApplication',
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
@@ -208,7 +208,7 @@ const schema = {
           </p>
           <p class="dk-actions">
             <a class="dk-button" href={download} rel="noopener">Download Deckle</a>
-            <a class="textlink" href="/deckle/whats-new/">What’s new in 0.16.2</a>
+            <a class="textlink" href="/deckle/whats-new/">What’s new in 0.20.0</a>
             <a class="textlink" href={repo} rel="noopener">Source on GitHub</a>
             <a class="textlink" href="#inside">See the app</a>
           </p>
@@ -234,7 +234,7 @@ const schema = {
             <label for={`show-${name}`}>{name}</label>
             <figure>
               <a href={full}>
-                <Image src={src} widths={[640, 1000, 1600]} sizes="(max-width: 900px) 92vw, 60vw" format="webp" quality={76} alt={alt + ' Open full size.'} />
+                <Image src={src} widths={[640, 1000, 1310]} sizes="(max-width: 900px) 92vw, 60vw" format="webp" quality={76} alt={alt + ' Open full size.'} />
               </a>
               <figcaption>{caption} Shown with sample data.</figcaption>
             </figure>
@@ -356,7 +356,7 @@ const schema = {
     </div>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: comic, kind: 'window', alt: 'Deckle’s Books tab: a library of public-domain novels with Little Nemo in Slumberland among them, the comic in the To send queue with its fixed-layout note, and its menu open on the Reads right to left checkbox, for a Kindle Scribe' }} width={1000} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: night, kind: 'window', alt: 'Books in dark mode with twelve public-domain novels, a sidebar and a collapsed delivery queue.' }} width={1000} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-ai">
@@ -437,7 +437,7 @@ const schema = {
     </section>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: delivery, kind: 'window', alt: 'Deckle’s Daily tab, Delivery: USB and email for a Kindle, a reMarkable, a folder for an iPad and other reader options. Sample data.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: delivery, kind: 'window', alt: 'Delivery settings for USB, email, reMarkable, Kobo, PocketBook and KOReader.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-readers">
@@ -490,7 +490,7 @@ const schema = {
     </div>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: daily, kind: 'window', alt: 'Deckle’s Daily tab, Today: tomorrow’s paper so far, with the press bar and its countdown, a live sketch of the front page, the page plan and the week’s reads. Shown with a fictional town.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: daily, kind: 'window', alt: 'Daily with the next edition of the fictional Linden Falls paper and its headline controls.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <!-- Act two: the housekeeping. -->
@@ -564,7 +564,7 @@ const schema = {
     </div>
 
     <div class="wrap dk-figure dk-figure--left">
-      <Shot shot={{ src: koreader, kind: 'window', alt: 'Deckle’s Settings, KOReader page: a plugged-in Kobo running KOReader, the Deckle plugin installed, the reader’s plugins with switches, and the plugin store’s recommended list' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: koreader, kind: 'window', alt: 'KOReader settings with the Deckle plugin and switches for installed plugins on a simulated Kobo.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-calibre">
@@ -693,7 +693,7 @@ deckle llm check</code></pre>
     </section>
 
     <div class="wrap dk-figure">
-      <Shot shot={{ src: welcome, kind: 'window', alt: 'Deckle’s welcome on first launch: tomorrow’s front page in miniature beside the first page, with the paper’s name, the day’s date and the press time' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
+      <Shot shot={{ src: welcome, kind: 'window', alt: 'The welcome screen with a miniature newspaper and an introduction to Deckle.' }} width={1100} sizes="(max-width: 900px) 100vw, 64vw" />
     </div>
 
     <section class="wrap dk-grid dk-section" aria-labelledby="dk-next">

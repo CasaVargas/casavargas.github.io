@@ -4,14 +4,14 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Shot from '../../components/ui/Shot.astro';
-import books from '../../assets/deckle/app/books-library.jpg';
+import books from '../../assets/deckle/app/books-drawer.jpg';
 
 // What's new in Deckle, release by release, in plain words. The source is the
 // repo's CHANGELOG.md at the version named; nothing here is promised ahead of a
 // tag. Same rules as /deckle/: fictional demo data in every shot, no DRM talk,
 // Kindle Previewer is Amazon's, no em dashes.
 const repo = 'https://github.com/CasaVargas/deckle';
-const release = `${repo}/releases/tag/v0.16.2`;
+const release = `${repo}/releases/tag/v0.20.0`;
 const download = `${repo}/releases/latest`;
 
 interface Item { title: string; body: string }
@@ -19,26 +19,24 @@ interface Theme { id: string; title: string; why?: string; items: Item[] }
 
 const themes: Theme[] = [
   {
-    id: 'books', title: 'A closer look at your books',
+    id: 'books', title: 'Two ways to browse',
     items: [
-      { title: 'Browse by cover.', body: 'Books gives covers more room and marks gaps in a series right where the missing volumes belong. Drop a book into the empty To send queue to get started.' },
-      { title: 'Keep the details you entered.', body: 'Changing a title keeps the series and separate authors. If Deckle can’t read the library index, it keeps the file for recovery.' },
-      { title: 'Add a scanned PDF.', body: 'It appears in the queue before Deckle renders the pages. For PDFs with selectable text, Deckle reads two-column pages in column order.' },
+      { title: 'See more covers.', body: 'The queue folds down to a bar at the bottom of Books. Expand it to review what you’re sending, or collapse the sidebar to give the shelf more room.' },
+      { title: 'Sort a list.', body: 'Choose Title or Author and reverse the order with a click. Group a series to keep its volumes in reading order.' },
+      { title: 'Inspect a book.', body: 'Select a title and open the inspector for its details and tools. Bring a book into The Book Surgeon or select several EPUBs for The Omnibus Builder.' },
     ],
   },
   {
-    id: 'paper', title: 'The Daily on your reader',
+    id: 'paper', title: 'The Daily in the sidebar',
     items: [
-      { title: 'Write on the paper.', body: 'In Devices, open This Kindle and choose PDF for a Scribe. A Colorsoft keeps the photos in colour.' },
-      { title: 'Choose a news edition.', body: 'Pick a different country’s Google News edition for each place, interest or topic. Your local news and the news from home can share a front page.' },
-      { title: 'Give a missed edition another chance.', body: 'In Docker, a failed afternoon edition or one delayed by another paper gets another try within six hours of press time. If every destination fails, the run reports a failure.' },
+      { title: 'Move between sections.', body: 'Go straight from the next edition to the editorial desk, The Serial or The Time Machine. In a narrow window, pick a section beside the paper menu.' },
     ],
   },
   {
-    id: 'devices', title: 'Readers and settings',
+    id: 'appearance', title: 'A quieter window',
     items: [
-      { title: 'Manage more than one reader.', body: 'The Kindle tab is now Devices. Choose a connected Kindle, Kobo, PocketBook or reMarkable to browse and back up its books.' },
-      { title: 'Keep your settings.', body: 'Deckle preserves a damaged settings file instead of overwriting it. On desktop, AI and cookbook image keys move into the system keychain.' },
+      { title: 'Follow the system.', body: 'Switch your computer to dark mode and Deckle changes to graphite. The book covers and printed previews keep their colours.' },
+      { title: 'Keep your layout.', body: 'Deckle remembers the sidebar, list or grid, series grouping and inspector on this computer.' },
     ],
   },
 ];
@@ -46,17 +44,17 @@ const themes: Theme[] = [
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'What’s new in Deckle 0.16.2',
-  datePublished: '2026-12-20',
+  headline: 'What’s new in Deckle 0.20.0',
+  datePublished: '2026-12-28',
   url: 'https://casavargas.app/deckle/whats-new/',
-  about: { '@type': 'SoftwareApplication', name: 'Deckle', softwareVersion: '0.16.2', url: 'https://casavargas.app/deckle/' },
+  about: { '@type': 'SoftwareApplication', name: 'Deckle', softwareVersion: '0.20.0', url: 'https://casavargas.app/deckle/' },
   author: { '@type': 'Organization', name: 'Casa Vargas LLC', url: 'https://casavargas.app' },
 };
 ---
 
 <Layout
-  title="What’s new in Deckle 0.16.2 | Books, Devices and the Daily"
-  description="Explore the new Books shelf, manage connected readers, write on a Scribe edition and see how Deckle retries missed papers."
+  title="What’s new in Deckle 0.20.0 | Library, inspector and dark mode"
+  description="Browse by cover or list, open book tools from the inspector and see the new sidebar and graphite dark mode."
   ogImage="/og/deckle-hero.jpg"
 >
   <JsonLd data={schema} />
@@ -65,13 +63,12 @@ const schema = {
   <main id="main" class="wn">
     <header class="wrap wn-head">
       <p class="wn-crumb"><a class="textlink" href="/deckle/">Deckle</a></p>
-      <h1 class="wn-title">What’s new in 0.16.2</h1>
+      <h1 class="wn-title">What’s new in 0.20.0</h1>
       <p class="wn-lede">
-        Deckle 0.16.2 arrived on 20 December 2026. Here’s what changed since 0.12,
-        from the redesigned Books shelf to more reliable delivery of your Daily.
+        Deckle 0.20.0 gives the library more room and puts book tools beside the book you’re working on. The new layout works on desktop and the web.
       </p>
       <p class="wn-actions">
-        <a class="wn-button" href={download} rel="noopener">Download 0.16.2</a>
+        <a class="wn-button" href={download} rel="noopener">Download 0.20.0</a>
         <a class="textlink" href={release} rel="noopener">The release on GitHub</a>
         <a class="textlink" href="/deckle/#dk-readers">What each reader gets</a>
       </p>
@@ -99,7 +96,7 @@ const schema = {
 
         {t.id === 'books' && (
           <div class="wrap wn-figure">
-            <Shot shot={{ src: books, kind: 'window', alt: 'Books with a shelf of novels and three queued for a Kindle Paperwhite. Sample data.' }} />
+            <Shot shot={{ src: books, kind: 'window', alt: 'Dracula selected in the sortable list, with details and book tools in the inspector. Sample data.' }} />
           </div>
         )}
       </>
@@ -108,6 +105,10 @@ const schema = {
     <section class="wrap wn-earlier" aria-labelledby="wn-earlier">
       <h2 id="wn-earlier" class="wn-h2">Earlier</h2>
       <dl class="wn-items wn-items--earlier">
+        <div><dt>0.19</dt><dd>Turn Wikipedia articles into a book, repair conversions and collect a series in one EPUB.</dd></div>
+        <div><dt>0.18</dt><dd>Follow a novel by diary date, design a collector’s edition and explore historical newspapers.</dd></div>
+        <div><dt>0.17</dt><dd>Write, design and proof your newspaper.</dd></div>
+        <div><dt>0.16</dt><dd>Library recovery, safer settings and retries for missed papers.</dd></div>
         <div><dt>0.15</dt><dd>Google News editions by country and section.</dd></div>
         <div><dt>0.14</dt><dd>Colour photos on Colorsoft and two-column PDF reading order.</dd></div>
         <div><dt>0.13</dt><dd>The Devices tab and a PDF edition for the Kindle Scribe.</dd></div>
